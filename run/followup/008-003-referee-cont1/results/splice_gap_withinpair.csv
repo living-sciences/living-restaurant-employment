@@ -1,0 +1,2 @@
+n_event_pairs,gap_treated_mean,gap_control_mean,within_pair_diff_mean,within_pair_diff_se,t_stat,p_value,ci95_lo,ci95_hi,verdict,note
+626,-0.10329157243929511,-0.09204971338576486,-0.011241859053530255,0.00669475770217074,-1.6792032742103782,0.09361223592552793,-0.024363584149784907,0.001879866042724396,Not significant (p>=0.05): gap not systematically correlated with treatment side,gap = lemp75_pub - lemp75; negative gap means imputed > published; treated = county with event_combined=1 (higher-MW state at event year)

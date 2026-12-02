@@ -1,0 +1,3 @@
+"label","design","method","beta","se","ci95_lo","ci95_hi","n_obs","note"
+"CBP BCP DLR TWFE 1990-2023","BCP county-pair","pair FE + year FE (DLR 2010 TWFE)",0.00495244396734126,0.344917646678792,-0.671086143523092,0.680991031457774,62228,"Panel levels regression; compare to E2 event-stacked continuous design"
+"QCEW BCP DLR TWFE 1990-2025","BCP county-pair","pair FE + year FE (DLR 2010 TWFE)",0.185344787917515,0.32412668018137,-0.449943505237971,0.820633081073001,25800,"Panel levels regression"

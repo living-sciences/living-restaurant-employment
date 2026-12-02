@@ -1,0 +1,16 @@
+quantity,value,note
+CBP BCP county pairs (distinct),1147,True distinct county pairs
+QCEW BCP county pairs (distinct),420,True distinct county pairs (not 840)
+CBP MSCZ CZ pairs (distinct),294,CZ-state pairs
+QCEW MSCZ CZ pairs (distinct),182,CZ-state pairs
+CBP BCP pair_id_county (counts each pair twice),2294,Double-counted: each pair has 2 county rows = 2×distinct
+Census-flagged rows (noise_flag_pub != S),2858,From 007 data_regime_gap_summary_corrected.csv (noise_flag_pub)
+S-code rows (Census fill for missing flag),32,S = fill code for missing Census flag; not a Census flag
+CBP h=6 full-window treated rows,228,Rows in full-window (lemp75_dif9 valid) with event_combined=1 at valid dif10
+h=6 pre-2010 cohorts,74,Pre-2010 cohorts at h=6
+h=6 2013-2017 cohorts,141,2013-2017 cohorts at h=6
+QCEW BCP h=6 coef (per log-pt),-0.100442867096542,QCEW BCP unwtd full allYrs at h=6 from 007
+QCEW BCP h=6 SE,0.0482039982338408,Standard error (state-clustered)
+QCEW BCP h=6 CI-lo (95%),-0.19492270363487,95% CI lower
+QCEW BCP h=6 CI-hi (95%),-0.00596303055821411,95% CI upper
+QCEW BCP h=6 significance (CI excludes 0),True,TRUE means CI excludes zero (significant at 5%)

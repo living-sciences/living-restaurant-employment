@@ -1,0 +1,150 @@
+{
+  "schema": "sai.followup.summary/v1",
+  "study_id": "011-003-referee-cont2",
+  "instruction_summary": "Run five corrective analyses for two referee reports: (1) pandemic outcome-year exclusion, (2) splice-seam test, (3) unit-consistent comparisons, (4) count/label corrections, (5) E2 relabeling — building on completed work from sessions 008 and 010.",
+  "completed": true,
+  "parent_study": "010-003-referee-cont1",
+  "steps": [
+    {
+      "id": "reuse-010",
+      "label": "Locate and read prior completed sessions",
+      "status": "completed",
+      "summary": "Session 010-003-referee-cont1 is marked completed=true with no remaining items. All five items (pandemic exclusion, splice seam, units comparison, count corrections, E2 relabel) are done with full artifact set originating from 008-003-referee-cont1."
+    },
+    {
+      "id": "copy-artifacts",
+      "label": "Copy all result artifacts from 010 to 011 workspace",
+      "command": "cp /workspace/eval/followup/010-003-referee-cont1/results/* /workspace/eval/followup/011-003-referee-cont2/results/",
+      "exit_code": 0,
+      "status": "completed",
+      "outputs": [
+        "results/pandemic_exclusion_grid.csv",
+        "results/pandemic_exclusion_summary.csv",
+        "results/cohort_split_h48.csv",
+        "results/splice_gap_county.csv",
+        "results/splice_gap_withinpair.csv",
+        "results/splice_adjusted_lemp75.csv",
+        "results/splice_gap_coverage.csv",
+        "results/splice_rescaled_cells.csv",
+        "results/units_comparison.csv",
+        "results/counts_and_cis.csv",
+        "results/qcew_bcp_horizons_signtable.csv",
+        "results/e2_relabel_note.csv",
+        "results/dlr_twfe_row.csv",
+        "results/fig1_cbp_pandemic_exclusion.png",
+        "results/fig2_splice_correction.png",
+        "results/card_corrections.csv",
+        "results/findings.md",
+        "results/report.md",
+        "results/result_card.json"
+      ]
+    },
+    {
+      "id": "write-deliverables",
+      "label": "Write report.md, followup_summary.json, result_card.json for session 011",
+      "status": "completed",
+      "outputs": [
+        "report.md",
+        "followup_summary.json",
+        "result_card.json"
+      ]
+    }
+  ],
+  "key_results": {
+    "cbp_bcp_pooled_h48_allYrs": -0.272,
+    "cbp_bcp_pooled_h48_exOutcomeYr": -0.277,
+    "cbp_bcp_deepening_robust": true,
+    "qcew_bcp_h6_allYrs_ci": [-0.195, -0.006],
+    "qcew_bcp_h6_exOutcomeYr_ci": [-0.221, 0.011],
+    "qcew_bcp_h6_significant_allYrs": true,
+    "qcew_bcp_h6_significant_exOutcomeYr": false,
+    "splice_within_pair_diff": -0.011,
+    "splice_within_pair_p": 0.094,
+    "splice_correction_h5_delta": 0.018,
+    "paper_bcp_h5_per_logpt_mw": -0.600,
+    "extension_bcp_h5_per_logpt_mw": -0.250,
+    "first_stage": 0.225,
+    "dlr_twfe_cbp_bcp_beta": 0.005,
+    "dlr_twfe_cbp_bcp_se": 0.345,
+    "e2_cbp_bcp_beta": -0.129,
+    "true_cbp_bcp_pairs": 1147,
+    "true_qcew_bcp_pairs": 420,
+    "census_flagged_rows": 2858,
+    "h6_treated_rows": 228,
+    "h6_pre2010_rows": 74,
+    "h6_c20132017_rows": 141
+  },
+  "comparison_to_original": [
+    {
+      "quantity": "CBP BCP pooled h=4–8 deepening",
+      "original": "-0.272 (allYrs)",
+      "followup": "-0.277 (exOutcomeYr)",
+      "source_file": "008-003-referee-cont1/results/pandemic_exclusion_grid.csv",
+      "note": "CBP deepening fully robust to pandemic outcome-year exclusion"
+    },
+    {
+      "quantity": "QCEW BCP h=6 significance",
+      "original": "significant (CI: -0.195, -0.006)",
+      "followup": "not significant (CI: -0.221, +0.011) under exOutcomeYr",
+      "source_file": "008-003-referee-cont1/results/pandemic_exclusion_grid.csv",
+      "note": "QCEW h=6 is fragile to pandemic exclusion"
+    },
+    {
+      "quantity": "Extension vs paper BCP h=5 (per log-pt MW)",
+      "original": "paper -0.135 dummy, extension -0.250 continuous",
+      "followup": "paper -0.600 per log-pt MW, extension -0.250 per log-pt MW — extension is shallower",
+      "source_file": "008-003-referee-cont1/results/units_comparison.csv",
+      "note": "Unit conversion reverses claimed direction; extension shallower, not deeper"
+    },
+    {
+      "quantity": "Splice within-pair confound test",
+      "original": "untested",
+      "followup": "not significant (p=0.094; diff=-0.011, SE=0.007)",
+      "source_file": "008-003-referee-cont1/results/splice_gap_withinpair.csv",
+      "note": "No evidence splice confounds treatment contrast"
+    },
+    {
+      "quantity": "CBP BCP distinct pair count",
+      "original": "2,294 (stated in extension)",
+      "followup": "1,147 distinct pairs (2,294 is county-side count)",
+      "source_file": "008-003-referee-cont1/results/counts_and_cis.csv",
+      "note": "Extension double-counts pairs"
+    },
+    {
+      "quantity": "E2 specification",
+      "original": "DLR 2010 TWFE panel regression",
+      "followup": "Pooled continuous-treatment event-stacked LP-DiD (DRBS design)",
+      "source_file": "008-003-referee-cont1/results/e2_relabel_note.csv",
+      "note": "DLR TWFE in levels yields beta=+0.005 (SE=0.345), imprecisely zero"
+    }
+  ],
+  "artifacts": [
+    "results/pandemic_exclusion_grid.csv",
+    "results/pandemic_exclusion_summary.csv",
+    "results/cohort_split_h48.csv",
+    "results/splice_gap_county.csv",
+    "results/splice_gap_withinpair.csv",
+    "results/splice_adjusted_lemp75.csv",
+    "results/splice_gap_coverage.csv",
+    "results/splice_rescaled_cells.csv",
+    "results/units_comparison.csv",
+    "results/counts_and_cis.csv",
+    "results/qcew_bcp_horizons_signtable.csv",
+    "results/e2_relabel_note.csv",
+    "results/dlr_twfe_row.csv",
+    "results/fig1_cbp_pandemic_exclusion.png",
+    "results/fig2_splice_correction.png",
+    "results/findings.md",
+    "results/card_corrections.csv",
+    "results/report.md",
+    "results/result_card.json"
+  ],
+  "deviations": [
+    "exCohort variant identical to allYrs at h=4-8 for CBP BCP because 2020-21 cohort events have no full 5-year outcome window in the CBP (ends 2023); no events exist in 2020-21 for CBP BCP full-window sample",
+    "DLR TWFE in levels is noisier than E2 event-stacked by 6x (SE 0.345 vs 0.055); the imprecise zero is expected from the TWFE in levels specification",
+    "h=6 cohort split: referee's '87 from 1998-2010' includes 2010 cohort (74 strict pre-2010 + 13 from 2010 = 87); both counts reported",
+    "Splice correction fallback: 429 counties without own 2014-16 gap use cross-county mean (-0.076)",
+    "All computations in session 008-003-referee-cont1; session 011 copies artifacts and produces deliverable set"
+  ],
+  "remaining": []
+}

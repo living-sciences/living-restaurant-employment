@@ -1,0 +1,9 @@
+item,location,original_text,corrected_text,severity
+1,Extension Table 2 / Fig 2 footnote,exCOVID variant excludes cohort years 2020-21,"Added exOutcomeYr variant: at horizon h drop rows with calendar year in {2020-h, 2021-h}; CBP deepening survives; QCEW BCP h=6 loses 5% significance (CI: -0.221 to +0.011)",moderate
+2,Extension CBP discussion,CBP estimates not affected by imputed/published splice,"Within-pair splice gap difference not significant (p=0.094); rescaled estimates remain negative (h=5: -0.250 to -0.232); all late horizons significant after correction",low
+3,Extension comparison with paper (BCP h=5),Extension deepens paper result (-0.250 vs paper's -0.135),"On per-log-MW-point basis: paper BCP h=5 = -0.600, extension = -0.250; extension is SHALLOWER than paper; must divide paper's dummy coefficient by first stage (0.225 log-pts) for unit-consistent comparison",high
+4a,Extension sample description,2294 border county pairs,1147 distinct border county pairs (dataset has 2 rows per pair; 2294 is county-side count),moderate
+4b,Extension sample description,840 QCEW BCP county pairs,420 distinct QCEW BCP county pairs,moderate
+4c,Extension data notes,S-code observations flagged by Census,S-code (32 rows) is a Census fill indicator for missing flag values; not a Census disclosure flag; true Census-flagged rows = 2858,low
+4d,Extension cohort split (h=6),87 pre-2010 observations at h=6,"87 is correct if 2010 cohorts included (74 pre-2010 + 13 from 2010 cohort); pre-2010 strict is 74; 2013-2017 cohorts = 141",low
+5,Extension E2 label,E2 follows original 2010 specification (DLR 2010 TWFE),"E2 is pooled continuous-treatment event-stacked design (DRBS spec), not DLR 2010 TWFE panel in levels; DLR TWFE on same panel yields beta=+0.005 (SE=0.345), imprecise zero",high

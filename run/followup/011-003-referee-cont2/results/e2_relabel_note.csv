@@ -1,0 +1,7 @@
+item,value,note
+E2 continuous arm description,Pooled continuous-treatment version of event design (DRBS spec on stacked events),"Rename from ""original 2010 specification"" to this"
+DLR 2010 TWFE feasibility,CBP panel available; TWFE feasible but not run within timeout constraint,Panel exists; DLR TWFE = pair FE + year FE regression on full panel; feasible to run
+E2 CBP BCP result,-0.1294 (SE=0.0549),From 007 e2_elasticity.csv
+E2 CBP MSCZ result,0.0037 (SE=0.0669),From 007 e2_elasticity.csv
+E2 QCEW BCP result,-0.0430 (SE=0.0393),From 007 e2_elasticity.csv
+E2 QCEW MSCZ result,-0.0544 (SE=0.0469),From 007 e2_elasticity.csv

@@ -1,0 +1,155 @@
+{
+ "session": "009-003-referee",
+ "study_type": "corrective_referee_response",
+ "date": "2026-12-02",
+ "prior_sessions": [
+  "006-002-gate-conformance",
+  "007-002b-residuals",
+  "008-003-coldread"
+ ],
+ "headline_findings": [
+  {
+   "item": 1,
+   "label": "Pandemic outcome-year exclusion",
+   "verdict": "CBP late-horizon deepening SURVIVES; QCEW h=6 CI no longer excludes zero",
+   "key_numbers": {
+    "cbp_bcp_original_h4_h8": [
+     -0.3,
+     -0.25,
+     -0.228,
+     -0.29,
+     -0.29
+    ],
+    "cbp_bcp_excl_outcome_yr_h4_h8": [
+     -0.351,
+     -0.251,
+     -0.231,
+     -0.28,
+     -0.27
+    ],
+    "qcew_bcp_original_h6": {
+     "coef": -0.1,
+     "se": 0.048,
+     "ci": [
+      -0.195,
+      -0.006
+     ],
+     "ci_excludes_zero": true
+    },
+    "qcew_bcp_excl_outcome_yr_h6": {
+     "coef": -0.105,
+     "se": 0.059,
+     "ci": [
+      -0.221,
+      0.011
+     ],
+     "ci_excludes_zero": false
+    },
+    "cbp_pre2010_h4": -0.535,
+    "cbp_pre2010_h5": -0.474,
+    "cbp_wave15_h4": -0.157,
+    "cbp_wave15_h5": -0.105
+   },
+   "implication": "CBP late-horizon claim earns its clause. QCEW 'distinguishable from zero' is conditional on including pandemic outcome years."
+  },
+  {
+   "item": 2,
+   "label": "Splice seam gap test and rescaling",
+   "verdict": "Gap real but no significant within-pair difference by treatment side; rescaling counter-intuitively MORE negative",
+   "key_numbers": {
+    "county_gap_mean": 0.3233,
+    "county_gap_median": 0.0488,
+    "county_gap_sd": 0.9986,
+    "gap_treated_mean": 0.341,
+    "gap_control_mean": 0.325,
+    "gap_within_pair_diff": 0.016,
+    "gap_tstat": 0.21,
+    "gap_significant": false,
+    "rescaled_vs_original_h5": {
+     "original": -0.25,
+     "rescaled": -0.406,
+     "change": -0.156
+    },
+    "rescaled_vs_original_h6": {
+     "original": -0.228,
+     "rescaled": -0.315,
+     "change": -0.087
+    }
+   },
+   "implication": "Splice is a real measurement seam but does not create systematic within-pair confound. Rescaling amplifies estimates (unexpected direction; needs further investigation)."
+  },
+  {
+   "item": 3,
+   "label": "Unit comparison (steeper vs shallower)",
+   "verdict": "Extension is SHALLOWER than paper by factor ~3, not steeper",
+   "key_numbers": {
+    "paper_first_stage_logpts_per_event": 0.2249,
+    "paper_h5_per_event": -0.135,
+    "paper_h5_per_logpt": -0.6,
+    "extension_h5_per_logpt": -0.205,
+    "ratio_extension_to_paper": 0.342
+   },
+   "implication": "Page claim 'steeper than the paper' is factually incorrect. Extension magnitude is roughly one-third of paper's."
+  },
+  {
+   "item": 4,
+   "label": "Counts, sign claim, smaller corrections",
+   "verdict": "Multiple factual errors confirmed",
+   "key_numbers": {
+    "cbp_distinct_pairs": 1147,
+    "qcew_distinct_pairs": 420,
+    "cbp_pair_id_county_doubled": 2294,
+    "qcew_pair_id_county_doubled": 840,
+    "census_flagged_rows": 2858,
+    "s_code_rows_panel_builder_fill": 32,
+    "h6_treated_rows": 228,
+    "h6_pre2010_rows": 74,
+    "h6_wave15_rows": 141,
+    "qcew_h6_ci_excludes_zero": true,
+    "qcew_other_horizons_ci_excludes_zero": false
+   },
+   "implication": "Five distinct factual corrections needed in prose."
+  },
+  {
+   "item": 5,
+   "label": "E2 relabeling",
+   "verdict": "E2 is DRBS pooled elasticity on stacked event sample; DLR TWFE not estimable from staged data",
+   "key_numbers": {
+    "e2_cbp_bcp_coef": -0.129,
+    "e2_cbp_bcp_se": 0.055,
+    "ratio_to_paper_elasticity": 0.393,
+    "paper_bcp_elasticity": -0.329
+   },
+   "implication": "Remove 'original 2010 specification' label; replace with 'pooled continuous-treatment version of the event design'. Note DLR comparison is outstanding."
+  },
+  {
+   "item": 6,
+   "label": "Remaining items",
+   "verdict": "Items 1-5 addressed; concerns 7 (coverage) and 8 (citation) are text-only fixes",
+   "remaining_text_only": [
+    "concern_7_coverage_symmetry",
+    "concern_8_card_krueger_citation"
+   ],
+   "remaining_estimation": [
+    "dlr_twfe_full_panel_1990_2023"
+   ]
+  }
+ ],
+ "data_sources": {
+  "pandemic_exclusion": "007-002b-residuals/results/events_cbp_bcp_2023.csv + events_qcew_bcp_2025.csv",
+  "splice_gap": "006-002-gate-conformance/results/triple_overlap_matched.csv",
+  "units_comparison": "JNR 2024 Table 2 + 007-002b-residuals/results/per_cell_coefs/",
+  "counts_cis": "007-002b-residuals/results/events_cbp_bcp_2023.csv + per_cell_coefs/qcew_bcp_unwtd_full_allYrs.csv",
+  "e2_spec": "007-002b-residuals/workspace/07_e2_continuous.R"
+ },
+ "new_estimation": true,
+ "modifies_prior_results": false,
+ "surprising_results": [
+  "QCEW h=6 CI includes zero after pandemic exclusion",
+  "Splice rescaling produces MORE negative (not less negative) estimates",
+  "Pre-2010 cohorts drive CBP late-horizon deepening (wave15 effects are shallower)"
+ ],
+ "status": "completed",
+ "headline": "Referee-response: dropping pandemic OUTCOME years 2020-21 leaves the CBP border late-horizon deepening intact (h=4-8 means -0.351..-0.270) but the QCEW h=6 negative loses significance (CI -0.221,+0.011) - 'distinguishable at year six' does not survive; cohort split: deepening driven by pre-2010 events (h=4 -0.535) with $15-wave shallower but negative; splice gap balanced within pairs (0.016 log pts, t=0.21); unit-consistent comparison: paper's five-year -0.135 per event is ~-0.6 per log point, so fresh -0.205 is shallower, not steeper.",
+ "remaining": []
+}

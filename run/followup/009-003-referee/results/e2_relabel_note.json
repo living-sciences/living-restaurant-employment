@@ -1,0 +1,13 @@
+{
+  "estimator_name": "E2 (continuous arm)",
+  "actual_spec": "DRBS pooled/elasticity spec: feols(lemp75_dif ~ lmw_dif | pair_id_num^year, cluster~statefips)",
+  "data": "Stacked event-study sample (all event-window rows, n=23,074 for CBP BCP)",
+  "cbp_bcp_beta": -0.129360755917021,
+  "cbp_bcp_se": 0.0549127563586745,
+  "paper_bcp_elasticity": -0.329,
+  "ratio_to_paper": 0.3931937869818268,
+  "page_label": "\"original 2010 specification\" (DLR TWFE)",
+  "correct_label": "DRBS pooled elasticity on stacked event sample (not DLR TWFE)",
+  "dlr_twfe_feasibility": "DLR TWFE requires full 1990-2023 panel in levels, NOT the stacked event dataset. The stacked events file does not contain the full panel. Would need to rebuild from raw CBP/QCEW panels which are not staged in the follow-up workspace.",
+  "blocker": "Raw panel data for DLR TWFE not available in followup workspace (staged panels are event-study format)"
+}

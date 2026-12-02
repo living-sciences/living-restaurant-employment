@@ -1,0 +1,6 @@
+comparison,source,horizon,outcome,unit,coef,se,converted_per_logpt,first_stage_used,notes
+Paper 5yr emp-rate,paper,5,emp_rate,per_event,-0.135,,-0.6002027027027028,0.2249240121580547,JNR Table 2 (rejoinder fn 12; dummy coefficient)
+Paper impact-year emp-rate,paper,0,emp_rate,per_event,-0.177,,-0.7869324324324325,0.2249240121580547,JNR Table 2 (dummy coefficient)
+Extension CBP BCP 5yr log-emp,extension,5,log_emp,per_logpt,-0.250470203545993,0.0935147317243188,-0.250470203545993,0.2249240121580547,Different outcome from paper (level vs rate); per log-point already
+Extension CBP BCP 5yr emp-rate,extension,5,emp_rate,per_logpt,-0.205118048319518,0.0949947709657786,-0.205118048319518,0.2249240121580547,Same outcome as paper; per log-point (direct comparison valid)
+Page claim: ext steeper than paper at h=5,comparison_verdict,5,mixed,mixed,,,,0.2249240121580547,"WRONG: Page compares -0.250 (per-logpt, log-emp) vs -0.135 (per-event, rate). Correct (rate vs rate): -0.205 vs -0.600. Extension is SHALLOWER than paper in like-for-like comparison."

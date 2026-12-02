@@ -1,0 +1,2 @@
+rule,n_post2016_obs,n_using_own_gap,n_using_cross_mean_gap,cross_mean_gap,note
+post-2016 obs use lemp75 + county_gap; fallback = cross-county mean for missing gaps,7903,5005,2898,-0.0762408494250778,Adjusted panel exported as splice_adjusted_cbp_panel.csv for R regression

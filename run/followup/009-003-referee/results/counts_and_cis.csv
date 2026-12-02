@@ -1,0 +1,18 @@
+measure,h,coef,se,ci95_lo,ci95_hi,ci_excludes_zero,n_obs,source
+QCEW_BCP_unwtd_full_h,0,0.0287,0.0755,-0.1193,0.1768,NO,3226,007-002b-residuals per_cell_coefs/qcew_bcp_unwtd_full_allYrs.csv
+QCEW_BCP_unwtd_full_h,1,-0.0123,0.0441,-0.0987,0.0741,NO,3220,007-002b-residuals per_cell_coefs/qcew_bcp_unwtd_full_allYrs.csv
+QCEW_BCP_unwtd_full_h,2,0.0447,0.0455,-0.0446,0.134,NO,3224,007-002b-residuals per_cell_coefs/qcew_bcp_unwtd_full_allYrs.csv
+QCEW_BCP_unwtd_full_h,3,0.0055,0.0472,-0.0869,0.098,NO,3224,007-002b-residuals per_cell_coefs/qcew_bcp_unwtd_full_allYrs.csv
+QCEW_BCP_unwtd_full_h,4,-0.0432,0.0514,-0.1439,0.0575,NO,3218,007-002b-residuals per_cell_coefs/qcew_bcp_unwtd_full_allYrs.csv
+QCEW_BCP_unwtd_full_h,5,-0.0448,0.0446,-0.1323,0.0427,NO,3228,007-002b-residuals per_cell_coefs/qcew_bcp_unwtd_full_allYrs.csv
+QCEW_BCP_unwtd_full_h,6,-0.1004,0.0482,-0.1949,-0.006,YES,2882,007-002b-residuals per_cell_coefs/qcew_bcp_unwtd_full_allYrs.csv
+QCEW_BCP_unwtd_full_h,7,-0.0913,0.0771,-0.2424,0.0598,NO,2628,007-002b-residuals per_cell_coefs/qcew_bcp_unwtd_full_allYrs.csv
+QCEW_BCP_unwtd_full_h,8,-0.0849,0.0641,-0.2107,0.0408,NO,2616,007-002b-residuals per_cell_coefs/qcew_bcp_unwtd_full_allYrs.csv
+CBP_distinct_pairs,,1147,,,,,1147,007 events_cbp_bcp_2023.csv countypair_id
+QCEW_distinct_pairs,,420,,,,,420,007 events_qcew_bcp_2025.csv countypair_id
+CBP_pair_id_county_doubled,,2294,,,,,2294,page incorrectly reports pair_id_county count instead of countypair_id
+QCEW_pair_id_county_doubled,,840,,,,,840,page incorrectly reports pair_id_county count instead of countypair_id
+h6_treated_rows_fullwindow,6,228,,,,,228,007 events_cbp_bcp_2023 full-window event rows with dif10
+h6_fw_pre2010_cohorts,6,74,,,,,74,cohorts before 2010
+h6_fw_wave15_cohorts,6,141,,,,,141,2013-2017 cohorts
+census_flagged_rows,,2858,,,,,2858,triple_overlap 2892 total minus 34 S-code (panel-builder fill)

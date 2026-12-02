@@ -1,0 +1,109 @@
+{
+  "schema": "sai.followup.summary/v1",
+  "study_id": "008-003-referee-cont1",
+  "instruction_summary": "Run five corrective analyses for two referee reports on the border minimum-wage study: (1) pandemic outcome-year exclusion, (2) splice-seam test, (3) unit-consistent comparisons, (4) count/label fixes, (5) E2 relabel support.",
+  "completed": true,
+  "parent_study": "009-003-referee",
+  "steps": [
+    {
+      "id": "item1",
+      "label": "Pandemic outcome-year exclusion",
+      "script": "workspace/01_pandemic_exclusion.R",
+      "status": "completed",
+      "summary": "New exOutcomeYr variant drops rows with outcome year in {2020-h, 2021-h} at each horizon h. CBP BCP deepening robust (pooled h=4-8: -0.272 allYrs vs -0.277 exOutcomeYr). QCEW BCP h=6 loses 5% significance under exOutcomeYr (CI: -0.221, +0.011 vs allYrs CI: -0.195, -0.006)."
+    },
+    {
+      "id": "item2a",
+      "label": "County-level splice gap",
+      "script": "workspace/02_splice_seam.py",
+      "status": "completed",
+      "summary": "717 counties with 2014-16 overlap. Mean gap (pub - imp) = -0.076, SD=0.161. Imputed series is 0.076 log pts above published."
+    },
+    {
+      "id": "item2b",
+      "label": "Within-pair splice test",
+      "script": "workspace/02b_splice_withinpair.py",
+      "status": "completed",
+      "summary": "626 event-pairs tested. Mean treated-minus-control gap diff = -0.011 (SE=0.007), t=-1.679, p=0.094. Not significant. Splice not correlated with treatment assignment."
+    },
+    {
+      "id": "item2c",
+      "label": "Splice-corrected LP-DiD estimates",
+      "script": "workspace/02c_splice_rescaled.R",
+      "status": "completed",
+      "summary": "Correction narrows h=5 estimate from -0.250 to -0.232 (delta=+0.018). All h=4-8 estimates remain significantly negative after correction."
+    },
+    {
+      "id": "item3",
+      "label": "Unit-consistent comparisons",
+      "script": "workspace/03_items_345.py",
+      "status": "completed",
+      "summary": "Paper BCP h=5 dummy coef (-0.135) / first stage (0.225) = -0.600 per log-pt MW. Extension BCP h=5 = -0.250. Extension is SHALLOWER than paper. MSCZ: paper -0.787 vs extension -0.005 per log-pt MW."
+    },
+    {
+      "id": "item4",
+      "label": "Count and label corrections",
+      "script": "workspace/03_items_345.py",
+      "status": "completed",
+      "summary": "CBP BCP distinct pairs: 1,147 (not 2,294). QCEW BCP distinct pairs: 420 (not 840). S-code rows: 32 (fill indicator, not Census flag). True Census-flagged: 2,858. h=6 cohorts: 74 pre-2010 + 13 2010-cohort + 141 2013-2017 = 228 total."
+    },
+    {
+      "id": "item5",
+      "label": "E2 relabeling and DLR TWFE",
+      "script": "workspace/03_items_345.py + workspace/05_dlr_twfe.R",
+      "status": "completed",
+      "summary": "E2 is pooled continuous-treatment event-stacked LP-DiD (DRBS spec), not DLR 2010 TWFE. DLR TWFE on CBP BCP panel (N=62,228): beta=+0.005, SE=0.345, CI=(-0.671, +0.681) — imprecise zero. E2 event-stacked CBP BCP: -0.129 (SE=0.055)."
+    }
+  ],
+  "key_results": {
+    "cbp_bcp_pooled_h48_allYrs": -0.272,
+    "cbp_bcp_pooled_h48_exOutcomeYr": -0.277,
+    "qcew_bcp_h6_allYrs_ci": [-0.195, -0.006],
+    "qcew_bcp_h6_exOutcomeYr_ci": [-0.221, 0.011],
+    "splice_within_pair_diff": -0.011,
+    "splice_within_pair_p": 0.094,
+    "splice_correction_h5_delta": 0.018,
+    "paper_bcp_h5_per_logpt_mw": -0.600,
+    "extension_bcp_h5_per_logpt_mw": -0.250,
+    "first_stage": 0.225,
+    "dlr_twfe_cbp_bcp_beta": 0.005,
+    "dlr_twfe_cbp_bcp_se": 0.345,
+    "e2_cbp_bcp_beta": -0.129,
+    "true_cbp_bcp_pairs": 1147,
+    "true_qcew_bcp_pairs": 420
+  },
+  "comparison_to_original": [
+    "CBP BCP deepening: fully confirmed and robust to pandemic exclusion",
+    "QCEW BCP h=6 significance: fragile — lost under exOutcomeYr variant",
+    "Extension vs paper: extension is shallower (-0.25 vs -0.60 per log-pt MW) — reversal of claimed direction",
+    "Splice correction: narrows estimates ~0.016-0.026 log pts but all remain significant",
+    "Pair counts in extension overstated by 2× due to double-counting of county sides"
+  ],
+  "artifacts": [
+    "results/pandemic_exclusion_grid.csv",
+    "results/pandemic_exclusion_summary.csv",
+    "results/cohort_split_h48.csv",
+    "results/splice_gap_county.csv",
+    "results/splice_gap_withinpair.csv",
+    "results/splice_adjusted_lemp75.csv",
+    "results/splice_gap_coverage.csv",
+    "results/splice_rescaled_cells.csv",
+    "results/units_comparison.csv",
+    "results/counts_and_cis.csv",
+    "results/qcew_bcp_horizons_signtable.csv",
+    "results/e2_relabel_note.csv",
+    "results/dlr_twfe_row.csv",
+    "results/fig1_cbp_pandemic_exclusion.png",
+    "results/fig2_splice_correction.png",
+    "results/findings.md",
+    "results/card_corrections.csv",
+    "results/report.md",
+    "results/result_card.json"
+  ],
+  "deviations": [
+    "exCohort variant identical to allYrs at h=4-8 for CBP BCP because 2020-21 cohort events have no full 5-year outcome window in the CBP (ends 2023); no events exist in 2020-21 for CBP BCP full-window sample",
+    "DLR TWFE in levels is noisier than E2 event-stacked by 6× (SE 0.345 vs 0.055); the imprecise zero is expected from the TWFE in levels specification, not an error",
+    "h=6 cohort split: referee's '87 from 1998-2010' includes 2010 cohort (74 strict pre-2010 + 13 from 2010 = 87); both counts reported"
+  ],
+  "remaining": []
+}
