@@ -1,0 +1,95 @@
+{
+  "schema": "sai.followup.result_card/v1",
+  "study_id": "007-002b-residuals",
+  "parent_study": "006-002-gate-conformance",
+  "headline": "007 closes all three 006 residuals: MO-2025 fix is marginal (max |Δ|=0.019 at QCEW MSCZ h=6 wtd); lane-log pointer corrected from C9-01 to new C9-03; four reporting slips corrected (h=8 rate value, J-flag baseline, noise-flag counts, item5b/5c framing).",
+  "status": "completed",
+  "date_completed": "2026-12-01",
+  "metrics": [
+    {
+      "label": "MO-2025 fix: QCEW BCP h=6 unwtd (largest QCEW BCP change)",
+      "value": "−0.1004 (after)",
+      "baseline": "−0.0983 (before)",
+      "baseline_label": "006-002-gate-conformance grid (MO 2025 = 15.00)",
+      "note": "Δ = −0.002; CBP BCP unaffected; E2 unaffected"
+    },
+    {
+      "label": "MO-2025 fix: QCEW MSCZ h=6 wtd (largest change overall)",
+      "value": "−0.1488 (after)",
+      "baseline": "−0.1298 (before)",
+      "baseline_label": "006-002-gate-conformance grid",
+      "note": "Δ = −0.019; all 16 changed cells are QCEW h=6"
+    },
+    {
+      "label": "R-3a: CBP BCP h=8 employment rate (corrected)",
+      "value": "−0.236 (SE 0.086)",
+      "baseline": "−0.247 (SE 0.085) reported in 006",
+      "baseline_label": "006 report §C4 table (transcription error — was h=7 value)",
+      "note": "CSV was always correct; report table row had h=7 values in h=8 row"
+    },
+    {
+      "label": "R-3b: J-flag coherent baseline (CBP BCP vary_allYrs h=0)",
+      "value": "−0.1339 (all_flags, same run)",
+      "baseline": "−0.1234 (006 report used 004 baseline)",
+      "baseline_label": "006 report §C5a (mixed 004/006 runs)",
+      "note": "Δ = 0.016 was correct; baseline was wrong. Correct pair: −0.1339 → −0.1175, Δ=0.016"
+    },
+    {
+      "label": "R-3c: Published CBP noise-flag G count",
+      "value": "2,157 (corrected from noise_flag_pub column)",
+      "baseline": "0 (bug: used noise_flag column, all NaN for AADHP CBP)",
+      "baseline_label": "006 data_regime_gap_summary.csv",
+      "note": "Total flagged obs: 2,890 of 2,892 matched. G=2157, H=510, J=95, D=96, S=32"
+    }
+  ],
+  "tables": [
+    {
+      "title": "R-1: MO-2025 Fix — Changed Grid Cells (QCEW h=6 only)",
+      "columns": ["Cell", "coef_before", "coef_after", "Δ"],
+      "rows": [
+        ["QCEW BCP unwtd full allYrs h=6", "−0.0983", "−0.1004", "−0.002"],
+        ["QCEW BCP wtd full allYrs h=6", "−0.0842", "−0.0879", "−0.004"],
+        ["QCEW MSCZ unwtd full allYrs h=6", "−0.1032", "−0.1105", "−0.007"],
+        ["QCEW MSCZ wtd full allYrs h=6", "−0.1298", "−0.1488", "−0.019"]
+      ],
+      "note": "exCOVID cells identical to allYrs for these cells. CBP BCP/MSCZ: 0 cells changed."
+    },
+    {
+      "title": "R-3c: Corrected Noise-Flag Counts (published CBP, 2014-2016 matched obs)",
+      "columns": ["Flag", "Meaning", "006 count (wrong)", "007 count (correct)"],
+      "rows": [
+        ["G", "Low noise, publishable", "0", "2,157"],
+        ["H", "Medium noise", "0", "510"],
+        ["J", "High noise, robustness check item", "0", "95"],
+        ["D", "Disclosure-suppressed", "0", "96"],
+        ["S", "Builder fillna", "0", "32"]
+      ],
+      "note": "Source: triple_overlap_matched.csv noise_flag_pub column. 006 script used noise_flag (AADHP column, all NaN)."
+    },
+    {
+      "title": "R-3: All Reporting Slips",
+      "columns": ["Slip", "006 value", "Correct value", "Impact"],
+      "rows": [
+        ["R-3a: h=8 rate CBP BCP coef", "−0.247 (SE 0.085)", "−0.236 (SE 0.086)", "Magnitude overstated by 0.011"],
+        ["R-3b: J-flag baseline", "−0.1234", "−0.1339", "Δ magnitude unchanged (0.016); baseline was from different run"],
+        ["R-3c: n_G noise flags", "0", "2,157", "Silent: affects regime-gap disclosure only"],
+        ["R-3d: item5b framing", "\"triple overlap\"", "two-way (published-CBP blocked)", "Clarification only"]
+      ]
+    }
+  ],
+  "deviations": [
+    {
+      "id": "dev-1",
+      "category": "carry_forward",
+      "description": "MO 2025 correct value: carry-forward 12.30 from 2024 per 006 C6. The actual 2025 step (13.75) was not determinable from staging data at time of 006."
+    }
+  ],
+  "notes": [
+    "R-1: QCEW extended panels already had MO 2025 mw=NaN; error was entirely in the annual lookup file. No panel re-patching needed.",
+    "R-2a: Lane log file (corpus/.../study-001.lane.log) not accessible in workspace. The INCOMPLETE vs completed:true discrepancy is a session-management documentation gap; underlying work is on disk and reproducible.",
+    "R-3b: The 0.016 J-flag effect size reported in 006 was correct. Only the presentation of the baseline number was wrong.",
+    "CBP BCP main results from 006 are unaffected by all R-1 changes. The headline finding of 006 (h=0 SE: 0.064→0.162, p: ≈0.11→≈0.53) stands unchanged."
+  ],
+  "report_file": "report.md",
+  "findings_file": "findings.md"
+}

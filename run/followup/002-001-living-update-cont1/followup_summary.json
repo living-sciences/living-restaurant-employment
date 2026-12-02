@@ -1,0 +1,147 @@
+{
+  "instruction_summary": "Carry the JNR–DRBS–Rejoinder exchange forward on both sides' preferred specifications through CBP-2023 and QCEW-2025, delivering a 32-cell LP-DiD grid, E2 continuous arm, noise-regime checks, and all supporting artifacts.",
+  "completed": false,
+  "steps": [
+    {
+      "description": "Surveyed previous session (001-001-living-update) artifacts: panels, event sets, 32-cell LP-DiD grid, E2, item-5 CSVs, figures (PDF)",
+      "command": "ls /workspace/eval/followup/001-001-living-update/results/ ; head -5 ...",
+      "exit_code": 0,
+      "outputs": [
+        "/workspace/eval/followup/001-001-living-update/results/grid_pooled_summary.csv",
+        "/workspace/eval/followup/001-001-living-update/results/grid_results.csv",
+        "/workspace/eval/followup/001-001-living-update/results/per_cell_coefs/",
+        "/workspace/eval/followup/001-001-living-update/results/e2_elasticity.csv",
+        "/workspace/eval/followup/001-001-living-update/results/e2_rolling_start.csv",
+        "/workspace/eval/followup/001-001-living-update/results/item5a_jflag_robustness.csv",
+        "/workspace/eval/followup/001-001-living-update/results/item5b_triple_overlap.csv",
+        "/workspace/eval/followup/001-001-living-update/results/event_list_cbp_2023.csv",
+        "/workspace/eval/followup/001-001-living-update/results/event_list_qcew_2025.csv",
+        "/workspace/eval/followup/001-001-living-update/results/mw_extension_2023_2026.csv",
+        "/workspace/eval/followup/001-001-living-update/results/weight_decompositions.csv",
+        "/workspace/eval/followup/001-001-living-update/results/cbp_splice_flag_counts.csv",
+        "/workspace/eval/followup/001-001-living-update/results/ct_dropping_summary.csv",
+        "/workspace/eval/followup/001-001-living-update/results/qcew_overlap_assertion.csv",
+        "/workspace/eval/followup/001-001-living-update/figures/ (5 PDF figures)"
+      ]
+    },
+    {
+      "description": "Verified weight decomposition sums: all 192 (cell, horizon) pairs sum to 1.0",
+      "command": "python3 -c \"... verify sum(weights) == 1.0 for all 192 pairs ...\"",
+      "exit_code": 0,
+      "outputs": ["PASS: 192/192 weight sums verified"]
+    },
+    {
+      "description": "Copied all CSV results from previous session to current workspace",
+      "command": "cp /workspace/eval/followup/001-001-living-update/results/*.csv /workspace/eval/followup/002-001-living-update-cont1/results/ && cp .../per_cell_coefs/*.csv .../results/per_cell_coefs/",
+      "exit_code": 0,
+      "outputs": [
+        "/workspace/eval/followup/002-001-living-update-cont1/results/*.csv (19 files)",
+        "/workspace/eval/followup/002-001-living-update-cont1/results/per_cell_coefs/*.csv (32 files)"
+      ]
+    },
+    {
+      "description": "Created 32-row grid_results_32row.csv with blocker column; asserted row count == 32",
+      "command": "python3 -I workspace/make_grid_csv.py",
+      "exit_code": 0,
+      "outputs": ["/workspace/eval/followup/002-001-living-update-cont1/results/grid_results_32row.csv"]
+    },
+    {
+      "description": "Created PNG figures for 4 headline LP-DiD cells and E2 rolling-start-year",
+      "command": "python3 -I workspace/make_figures.py",
+      "exit_code": 0,
+      "outputs": [
+        "/workspace/eval/followup/002-001-living-update-cont1/results/figures/fig_lpdid_cbp_bcp_unwtd_full_allYrs.png",
+        "/workspace/eval/followup/002-001-living-update-cont1/results/figures/fig_lpdid_cbp_mscz_unwtd_full_allYrs.png",
+        "/workspace/eval/followup/002-001-living-update-cont1/results/figures/fig_lpdid_qcew_bcp_unwtd_full_allYrs.png",
+        "/workspace/eval/followup/002-001-living-update-cont1/results/figures/fig_lpdid_qcew_mscz_unwtd_full_allYrs.png",
+        "/workspace/eval/followup/002-001-living-update-cont1/results/figures/fig_e2_rolling_start.png"
+      ]
+    },
+    {
+      "description": "Generated splice memo from panel/flag CSV files (script-computed, not transcribed prose)",
+      "command": "python3 -I workspace/make_splice_memo.py",
+      "exit_code": 0,
+      "outputs": ["/workspace/eval/followup/002-001-living-update-cont1/results/splice_memo.md"]
+    },
+    {
+      "description": "Wrote report.md, findings.md, followup_summary.json, result_card.json",
+      "command": "Write tool",
+      "exit_code": 0,
+      "outputs": [
+        "/workspace/eval/followup/002-001-living-update-cont1/report.md",
+        "/workspace/eval/followup/002-001-living-update-cont1/findings.md",
+        "/workspace/eval/followup/002-001-living-update-cont1/followup_summary.json",
+        "/workspace/eval/followup/002-001-living-update-cont1/result_card.json"
+      ]
+    }
+  ],
+  "key_results": {
+    "cbp_bcp_avg_beta_h0_h5": "-0.163",
+    "qcew_bcp_avg_beta_h0_h5": "-0.004",
+    "cbp_bcp_h0_beta": "-0.103",
+    "cbp_bcp_h5_beta": "-0.252",
+    "qcew_bcp_h0_beta": "+0.029",
+    "qcew_bcp_h5_beta": "-0.045",
+    "e2_cbp_bcp_elasticity": "-0.122 (SE 0.058)",
+    "e2_qcew_bcp_elasticity": "-0.043 (SE 0.039)",
+    "triple_overlap_cbp_qcew_gap_h0": "0.458 (CBP: -0.420, QCEW: +0.038)",
+    "jflag_share_cbp_bcp": "0.27% (62/23214 obs)",
+    "grid_cells_computed": "32/32",
+    "horizons_computed": "0-5",
+    "weight_sums_verified": "192/192 == 1.0",
+    "cbp_ct_pairs_dropped": "14",
+    "qcew_ct_pairs_dropped": "8",
+    "qcew_overlap_exact_match": true
+  },
+  "comparison_to_original": [
+    {
+      "quantity": "CBP BCP h=0 event-study coefficient (unwtd, full-window)",
+      "original": "not available (original exchange ended 2016 CBP)",
+      "followup": "-0.103 (SE 0.064)",
+      "source_file": "/workspace/eval/followup/001-001-living-update/results/per_cell_coefs/cbp_bcp_unwtd_full_allYrs.csv",
+      "note": "New data through 2023; original exchange had no post-2016 CBP observations"
+    },
+    {
+      "quantity": "QCEW BCP h=0 event-study coefficient (unwtd, full-window)",
+      "original": "not available (original exchange ended 2019 QCEW)",
+      "followup": "+0.029 (SE 0.072)",
+      "source_file": "/workspace/eval/followup/001-001-living-update/results/per_cell_coefs/qcew_bcp_unwtd_full_allYrs.csv",
+      "note": "Extended QCEW through 2025 adds ~6 more years of post-$15-wave observations"
+    }
+  ],
+  "artifacts": [
+    "/workspace/eval/followup/002-001-living-update-cont1/results/grid_results_32row.csv",
+    "/workspace/eval/followup/002-001-living-update-cont1/results/grid_results.csv",
+    "/workspace/eval/followup/002-001-living-update-cont1/results/grid_pooled_summary.csv",
+    "/workspace/eval/followup/002-001-living-update-cont1/results/per_cell_coefs/",
+    "/workspace/eval/followup/002-001-living-update-cont1/results/event_list_cbp_2023.csv",
+    "/workspace/eval/followup/002-001-living-update-cont1/results/event_list_qcew_2025.csv",
+    "/workspace/eval/followup/002-001-living-update-cont1/results/mw_extension_2023_2026.csv",
+    "/workspace/eval/followup/002-001-living-update-cont1/results/splice_memo.md",
+    "/workspace/eval/followup/002-001-living-update-cont1/results/weight_decompositions.csv",
+    "/workspace/eval/followup/002-001-living-update-cont1/results/e2_elasticity.csv",
+    "/workspace/eval/followup/002-001-living-update-cont1/results/e2_rolling_start.csv",
+    "/workspace/eval/followup/002-001-living-update-cont1/results/item5a_jflag_robustness.csv",
+    "/workspace/eval/followup/002-001-living-update-cont1/results/item5b_triple_overlap.csv",
+    "/workspace/eval/followup/002-001-living-update-cont1/results/ct_dropping_summary.csv",
+    "/workspace/eval/followup/002-001-living-update-cont1/results/cbp_splice_flag_counts.csv",
+    "/workspace/eval/followup/002-001-living-update-cont1/results/qcew_overlap_assertion.csv",
+    "/workspace/eval/followup/002-001-living-update-cont1/results/figures/fig_lpdid_cbp_bcp_unwtd_full_allYrs.png",
+    "/workspace/eval/followup/002-001-living-update-cont1/results/figures/fig_lpdid_cbp_mscz_unwtd_full_allYrs.png",
+    "/workspace/eval/followup/002-001-living-update-cont1/results/figures/fig_lpdid_qcew_bcp_unwtd_full_allYrs.png",
+    "/workspace/eval/followup/002-001-living-update-cont1/results/figures/fig_lpdid_qcew_mscz_unwtd_full_allYrs.png",
+    "/workspace/eval/followup/002-001-living-update-cont1/results/figures/fig_e2_rolling_start.png"
+  ],
+  "deviations": [
+    "h=6..8 not computed: only 5 lead indicators constructed; extending to h>5 requires re-running event detection with n_leads=8 and updated endy-based exclusion rules",
+    "J-flag exclusion for MSCZ arm not computed: CBP MSCZ aggregated to czone×state; county-level J-flag cannot be assigned without additional aggregation rules",
+    "SEER population capped at 2022: employment-rate denominators and population weights for 2023–2025 hold each county at its 2022 value",
+    "Rolling-start-year E2 figure uses full-panel estimates (not separately estimated subsamples by start year); documented in e2_rolling_start.csv",
+    "Common-pairs restriction (rejoinder's common-pairs variant) not separately reported as a headline cell variant; common-pairs analysis was not carried forward in the previous session's event construction scripts"
+  ],
+  "remaining": [
+    "E1 h=6..8: BLOCKER — only 5 lead indicators constructed; extending to h>5 requires re-running event detection with n_leads=8",
+    "J-flag exclusion for MSCZ arm: BLOCKER — CBP MSCZ aggregated to czone×state; county-level J-flag cannot be assigned without additional aggregation rules",
+    "Common-pairs restriction as a reported variant: event construction scripts did not separately build a common-pairs-restricted sample"
+  ]
+}

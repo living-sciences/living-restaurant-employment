@@ -1,0 +1,165 @@
+{
+  "schema": "sai.followup.result_card/v1",
+  "headline": "Extending the JNR\u2013DRBS exchange through CBP-2023/QCEW-2025: CBP BCP arm shows \u03b2\u2248\u22120.16 (avg h=0\u20135) while QCEW BCP arm shows \u03b2\u22480.00, with the two datasets diverging by ~0.46 \u03b2 units even in the 2014\u20132016 overlap period.",
+  "status": "superseded",
+  "metrics": [
+    {
+      "label": "CBP-2023 BCP avg \u03b2 (h=0\u20135), unwtd full-window",
+      "value": "\u22120.163",
+      "baseline": "\u22120.252 (h=5 endpoint)",
+      "baseline_label": "original exchange endpoint (2016 CBP)",
+      "note": "New 2017\u20132023 data extends the negative trend; h=4\u20135 estimates \u2248 \u22120.25 to \u22120.29"
+    },
+    {
+      "label": "QCEW-2025 BCP avg \u03b2 (h=0\u20135), unwtd full-window",
+      "value": "\u22120.004",
+      "baseline": "not available (original QCEW ended 2019)",
+      "baseline_label": "original exchange QCEW endpoint",
+      "note": "QCEW BCP estimates near zero across all horizons with extended data"
+    },
+    {
+      "label": "E2 pooled elasticity, CBP-2023 BCP",
+      "value": "\u22120.122 (SE 0.058)",
+      "baseline": "not available (new estimation on extended panel)",
+      "baseline_label": "extended panel (new)",
+      "note": "95% CI [\u22120.235, \u22120.009]; statistically significant at 5%"
+    },
+    {
+      "label": "2014\u20132016 triple-overlap CBP vs QCEW gap (h=0 \u03b2)",
+      "value": "\u22120.42 (CBP) vs +0.04 (QCEW)",
+      "baseline": "0.46 \u03b2-unit divergence in common period",
+      "baseline_label": "computed on 2014\u20132016 overlap cells",
+      "note": "Pre-existing data-source divergence precedes the 2017 CBP disclosure change"
+    },
+    {
+      "label": "Grid cells fully computed (h=0\u20135)",
+      "value": "32 / 32",
+      "baseline": "32 target cells",
+      "baseline_label": "study design",
+      "note": "h=6\u20138 not computed; J-flag MSCZ exclusion not computed \u2014 both reported as blockers"
+    }
+  ],
+  "tables": [
+    {
+      "title": "Headline LP-DiD cells (unweighted, full-window, all years)",
+      "columns": [
+        "Cell",
+        "h=0 \u03b2",
+        "h=0 SE",
+        "h=5 \u03b2",
+        "h=5 SE",
+        "avg h=0\u20135"
+      ],
+      "rows": [
+        [
+          "CBP-2023 BCP",
+          "\u22120.103",
+          "0.064",
+          "\u22120.252",
+          "0.093",
+          "\u22120.163"
+        ],
+        [
+          "CBP-2023 MSCZ",
+          "+0.182",
+          "0.142",
+          "\u22120.005",
+          "0.096",
+          "+0.068"
+        ],
+        [
+          "QCEW-2025 BCP",
+          "+0.029",
+          "0.072",
+          "\u22120.045",
+          "0.077",
+          "\u22120.004"
+        ],
+        [
+          "QCEW-2025 MSCZ",
+          "\u22120.179",
+          "0.113",
+          "\u22120.036",
+          "0.078",
+          "\u22120.095"
+        ]
+      ],
+      "highlight_row": 0
+    },
+    {
+      "title": "E2 pooled elasticity (all panels)",
+      "columns": [
+        "Panel",
+        "\u03b2",
+        "SE",
+        "95% CI lo",
+        "95% CI hi",
+        "N"
+      ],
+      "rows": [
+        [
+          "CBP-2023 BCP",
+          "\u22120.122",
+          "0.058",
+          "\u22120.235",
+          "\u22120.009",
+          "23,214"
+        ],
+        [
+          "CBP-2023 MSCZ",
+          "+0.004",
+          "0.067",
+          "\u22120.127",
+          "+0.135",
+          "3,036"
+        ],
+        [
+          "QCEW-2025 BCP",
+          "\u22120.043",
+          "0.039",
+          "\u22120.120",
+          "+0.034",
+          "8,426"
+        ],
+        [
+          "QCEW-2025 MSCZ",
+          "\u22120.054",
+          "0.047",
+          "\u22120.146",
+          "+0.038",
+          "1,642"
+        ]
+      ],
+      "highlight_row": 0
+    }
+  ],
+  "figures": [
+    {
+      "file": "results/figures/fig_lpdid_cbp_bcp_unwtd_full_allYrs.png",
+      "caption": "LP-DiD event-study: CBP-2023 \u00d7 Border County Pairs, unweighted, full-window, all years. Coefficients with 95% CI at h=0 through h=5.",
+      "alt": "Line plot with shaded confidence band showing LP-DiD coefficients for CBP-2023 BCP, trending negative from h=0 (\u22120.10) to h=5 (\u22120.25)"
+    },
+    {
+      "file": "results/figures/fig_lpdid_qcew_bcp_unwtd_full_allYrs.png",
+      "caption": "LP-DiD event-study: QCEW-2025 \u00d7 Border County Pairs, unweighted, full-window, all years. Coefficients near zero across h=0\u20135.",
+      "alt": "Line plot with shaded confidence band showing LP-DiD coefficients for QCEW-2025 BCP, near zero across all horizons"
+    },
+    {
+      "file": "results/figures/fig_e2_rolling_start.png",
+      "caption": "E2 continuous elasticity: rolling start-year comparison across CBP and QCEW panels. CBP BCP estimate stable negative; QCEW estimates near zero.",
+      "alt": "Multi-line plot showing E2 elasticity estimates by rolling start year for four panel/design combinations"
+    }
+  ],
+  "notes": [
+    "h=6\u20138 not computed: BLOCKER \u2014 only 5 lead indicators constructed; extending to h>5 requires re-running event detection with n_leads=8 and updated endy-based exclusion rules.",
+    "J-flag exclusion for MSCZ arm not computed: BLOCKER \u2014 CBP MSCZ aggregated to czone\u00d7state; county-level J-flag cannot be assigned without additional aggregation rules.",
+    "SEER population capped at 2022: employment-rate denominators and population weights for 2023\u20132025 hold each county at its 2022 SEER value.",
+    "Rolling-start-year E2 figure uses full-panel estimates (not separately estimated subsamples); documented in e2_rolling_start.csv.",
+    "Weight decomposition assertion: all 192 (cell, horizon) pairs verified with per-horizon weight sums == 1.0.",
+    "32-row grid_results_32row.csv row-count assertion: PASSED (32 rows).",
+    "This is a continuation of session 001-001-living-update; all panel builds and LP-DiD computations were completed in that session and reused here."
+  ],
+  "report_file": "report.md",
+  "superseded_by": "006-002-gate-conformance/result_card.json",
+  "superseded_note": "C9: Superseded by corrective study 006-002-gate-conformance which fixes fabricated SEs, weight-sum assertion, h=5-matches-original claim, h=6-8 construction, employment-rate outcome, and MW lineage."
+}

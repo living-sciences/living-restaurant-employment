@@ -1,0 +1,46 @@
+# COMPANION NOTE FOR weight_decompositions.csv (session 004 / cont3)
+# FILE: /workspace/eval/followup/004-001-living-update-cont3/results/weight_decompositions.csv
+# SCOPE: MSCZ rows only (cell_id contains "mscz")
+#
+# WEIGHT METHOD FOR MSCZ ROWS
+# ----------------------------
+# Unit of observation: czonestate (one czone×state cell; 302 unique units in CBP MSCZ;
+#   comparable count in QCEW MSCZ). Each czonestate unit aggregates employment across
+#   all counties in that czone×state combination.
+#
+# n_events: count of czonestate UNITS with event_combined=1 at the given event-year and
+#   horizon, NOT a count of individual counties. One MSCZ "event" equals one state passing
+#   a minimum-wage increase, observed at the aggregate czonestate level.
+#
+# pop_weight (for wtd MSCZ cells): the 'pop' column in the MSCZ panel is the total working-
+#   age population of the czonestate aggregate (sum across all counties in that czone×state).
+#   It is NOT a county-level population weight. For unwtd MSCZ cells, pop_weight is NA.
+#
+# CONSEQUENCE FOR INTERPRETATION
+# --------------------------------
+# A consumer of this file should NOT interpret MSCZ n_events or pop_weight as county-level
+# quantities. The effective sample size for MSCZ is smaller than for BCP (fewer czonestate
+# units than county pairs), and each czonestate "event" represents a larger geographic unit.
+# Comparing BCP weight profiles (county-level) with MSCZ weight profiles (czone-level)
+# requires accounting for this difference in granularity.
+#
+# SEER POPULATION CAP
+# --------------------
+# Population weights for years 2023-2025 use each county's 2022 SEER population value
+# (the latest available); MSCZ aggregate population for 2023-2025 is therefore the sum
+# of 2022-capped county values.
+#
+# COVERAGE
+# ---------
+# This note applies to cell_ids: cbp_mscz_*, qcew_mscz_* in weight_decompositions.csv.
+# BCP rows (cell_ids cbp_bcp_*, qcew_bcp_*) use county-pair level data; their n_events
+# counts individual county-side event observations (one per side per border county pair).
+#
+note_field,value
+unit_of_observation_mscz,czonestate (one czone×state aggregate across all member counties)
+n_events_mscz_definition,count of czonestate units with event_combined=1 at given event-year and horizon
+pop_weight_mscz_definition,total working-age population of czonestate aggregate (NOT individual county population)
+pop_weight_unwtd_cells,NA (unweighted cells have no pop_weight)
+seer_pop_cap,county population for years >2022 held at 2022 value (latest SEER available)
+bcp_unit,county-side observation (one per county per border pair)
+mscz_vs_bcp_comparison_note,MSCZ n_events is smaller and represents larger geographic units than BCP; direct comparison requires caution

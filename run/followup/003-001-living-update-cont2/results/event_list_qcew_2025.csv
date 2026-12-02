@@ -1,0 +1,53 @@
+year,statefips,statename,max_supported_horizon
+1992,19,Iowa,5
+1992,34,New Jersey,5
+1994,53,Washington,5
+1995,50,Vermont,5
+1998,6,California,5
+1998,41,Oregon,5
+1999,9,Connecticut,5
+1999,10,Delaware,7
+1999,50,Vermont,5
+1999,53,Washington,5
+2000,25,Massachusetts,6
+2002,23,Maine,5
+2004,17,Illinois,5
+2005,12,Florida,5
+2005,27,Minnesota,5
+2005,34,New Jersey,5
+2005,36,New York,5
+2005,55,Wisconsin,5
+2006,5,Arkansas,5
+2006,26,Michigan,5
+2006,32,Nevada,5
+2006,54,West Virginia,5
+2010,32,Nevada,7
+2013,36,New York,5
+2014,6,California,5
+2014,10,Delaware,5
+2014,26,Michigan,5
+2014,27,Minnesota,5
+2014,34,New Jersey,5
+2015,5,Arkansas,5
+2015,24,Maryland,5
+2015,25,Massachusetts,5
+2015,31,Nebraska,5
+2015,46,South Dakota,5
+2015,50,Vermont,5
+2015,54,West Virginia,6
+2016,41,Oregon,5
+2017,4,Arizona,5
+2017,8,Colorado,5
+2017,23,Maine,5
+2017,53,Washington,5
+2019,12,Florida,5
+2019,29,Missouri,5
+2020,17,Illinois,5
+2020,32,Nevada,5
+2020,35,New Mexico,5
+2021,51,Virginia,5
+2022,30,Montana,5
+2022,39,Ohio,5
+2022,46,South Dakota,5
+2023,26,Michigan,5
+2023,31,Nebraska,5

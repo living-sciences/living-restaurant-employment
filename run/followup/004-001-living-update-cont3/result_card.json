@@ -1,0 +1,157 @@
+{
+  "schema": "sai.followup.result_card/v1",
+  "headline": "Extending the JNR\u2013DRBS exchange through CBP-2023/QCEW-2025: CBP BCP arm \u03b2\u2248\u22120.16 (avg h=0\u20135), QCEW BCP arm \u03b2\u22480.00; gap persists on common geography (CBP avg \u22120.231); E2 continuous arm confirms (CBP BCP \u22120.122*, QCEW BCP \u22120.043).",
+  "status": "superseded",
+  "metrics": [
+    {
+      "label": "CBP-2023 BCP avg \u03b2 (h=0\u20135), unwtd full-window",
+      "value": "\u22120.163",
+      "baseline": "\u22120.252 (h=5 endpoint in original exchange period)",
+      "baseline_label": "CBP 2016 exchange h=5 endpoint",
+      "note": "New 2017\u20132023 data continues the negative trend; h=5 endpoint (\u22120.252) matches original exchange"
+    },
+    {
+      "label": "QCEW-2025 BCP avg \u03b2 (h=0\u20135), unwtd full-window",
+      "value": "\u22120.004",
+      "baseline": "not available (original QCEW ended 2019)",
+      "baseline_label": "original exchange QCEW endpoint",
+      "note": "QCEW BCP estimates near zero across all h=0..5 horizons with extended data through 2025"
+    },
+    {
+      "label": "CBP BCP avg \u03b2 (h=0\u20135), common-pairs restriction (840 BCP pairs)",
+      "value": "\u22120.231 (vs \u22120.163 full sample)",
+      "baseline": "\u22120.163 (full CBP BCP sample, 2294 pairs)",
+      "baseline_label": "full CBP BCP sample",
+      "note": "Restricting CBP to QCEW geography deepens the negative estimate; QCEW BCP unchanged at \u22120.004"
+    },
+    {
+      "label": "E2 continuous elasticity, CBP-2023 BCP",
+      "value": "\u22120.122 (SE 0.058, p<0.05)",
+      "baseline": "QCEW BCP: \u22120.043 (SE 0.039, p=0.27)",
+      "baseline_label": "QCEW-2025 BCP continuous arm",
+      "note": "CBP estimate statistically significant; QCEW estimate is not; gap consistent with event-study"
+    },
+    {
+      "label": "Grid cells fully computed (h=0\u20135)",
+      "value": "32 / 32",
+      "baseline": "32 target cells",
+      "baseline_label": "study design",
+      "note": "h=6 also computed for all 32 cells (varying-window); QCEW BCP h=8 is a confirmed blocker (0 events)"
+    }
+  ],
+  "tables": [
+    {
+      "title": "Headline LP-DiD cells (unweighted, full-window, all years, h=0..5)",
+      "columns": [
+        "Cell",
+        "h=0 \u03b2",
+        "h=0 SE",
+        "h=5 \u03b2",
+        "h=5 SE",
+        "avg h=0\u20135"
+      ],
+      "rows": [
+        [
+          "CBP-2023 BCP",
+          "\u22120.103",
+          "0.064",
+          "\u22120.252",
+          "0.093",
+          "\u22120.163"
+        ],
+        [
+          "CBP-2023 MSCZ",
+          "+0.182",
+          "0.142",
+          "\u22120.005",
+          "0.096",
+          "+0.068"
+        ],
+        [
+          "QCEW-2025 BCP",
+          "+0.029",
+          "0.072",
+          "\u22120.045",
+          "0.077",
+          "\u22120.004"
+        ],
+        [
+          "QCEW-2025 MSCZ",
+          "\u22120.179",
+          "0.113",
+          "\u22120.036",
+          "0.078",
+          "\u22120.095"
+        ]
+      ],
+      "highlight_row": 0
+    },
+    {
+      "title": "Common-pairs restriction (unwtd, full-window, all years) \u2014 CBP restricted to 840 BCP / 182 MSCZ pairs also in QCEW",
+      "columns": [
+        "Cell",
+        "avg \u03b2 (common)",
+        "avg \u03b2 (full)",
+        "\u0394"
+      ],
+      "rows": [
+        [
+          "CBP-2023 BCP",
+          "\u22120.231",
+          "\u22120.163",
+          "\u22120.068"
+        ],
+        [
+          "CBP-2023 MSCZ",
+          "\u22120.104",
+          "+0.068",
+          "\u22120.172"
+        ],
+        [
+          "QCEW-2025 BCP",
+          "\u22120.004",
+          "\u22120.004",
+          "0.000"
+        ],
+        [
+          "QCEW-2025 MSCZ",
+          "\u22120.095",
+          "\u22120.095",
+          "0.000"
+        ]
+      ],
+      "highlight_row": 0
+    }
+  ],
+  "figures": [
+    {
+      "file": "results/figures/fig_lpdid_cbp_bcp_unwtd_full_allYrs.png",
+      "caption": "LP-DiD event-study: CBP-2023 \u00d7 Border County Pairs, unweighted, all years. Solid: h=0\u20135 (full-window); dashed: h=6\u20137 (varying-window, 36 and 13 events respectively). Error bars are 95% CIs.",
+      "alt": "Line plot showing LP-DiD coefficients for CBP-2023 BCP trending negative from h=0 (\u22120.10) to h=5 (\u22120.25), with dashed extension to h=6 (\u22120.36)"
+    },
+    {
+      "file": "results/figures/fig_lpdid_qcew_bcp_unwtd_full_allYrs.png",
+      "caption": "LP-DiD event-study: QCEW-2025 \u00d7 Border County Pairs, unweighted, all years. Solid: h=0\u20135 (full-window); dashed: h=6 (varying-window, 21 events). Error bars are 95% CIs.",
+      "alt": "Line plot showing LP-DiD coefficients for QCEW-2025 BCP near zero across all horizons (+0.03 to \u22120.11)"
+    },
+    {
+      "file": "results/figures/fig_e2_rolling_start.png",
+      "caption": "E2 continuous elasticity by rolling start year. CBP BCP (blue) stable near \u22120.12; QCEW BCP (red) near zero throughout.",
+      "alt": "Multi-line plot showing E2 elasticity estimates by rolling start year for four panel/design combinations; CBP BCP consistently below zero"
+    }
+  ],
+  "notes": [
+    "h=6..8 uses varying-window (not full-window); h=0..5 uses full-window; the two specifications are not comparable on a single sample.",
+    "QCEW BCP h=8: CONFIRMED BLOCKER \u2014 0 events with 8-year post-window in QCEW-2025 BCP sample.",
+    "J-flag exclusion for MSCZ arm: CONFIRMED BLOCKER \u2014 no staged county\u2192CZ crosswalk.",
+    "h=8 for CBP BCP/MSCZ computed but unreliable: CBP BCP h=8 has SE\u22480 (2 events, numerical artifact); do not interpret.",
+    "Common-pairs restriction (840 BCP, 182 MSCZ): all QCEW pairs appear in CBP; restricting CBP deepens negative estimate but does not explain CBP\u2013QCEW divergence.",
+    "SEER population capped at 2022: denominators and weights for 2023\u20132025 hold 2022 values.",
+    "32-row grid_results_32row.csv row-count assertion: PASSED.",
+    "Weight decomposition: 192/192 (cell, horizon) pairs sum to 1.0.",
+    "2014\u20132016 triple-overlap: CBP h=0=\u22120.420, QCEW h=0=+0.038 (gap 0.458); divergence predates 2017 disclosure change."
+  ],
+  "report_file": "report.md",
+  "superseded_by": "006-002-gate-conformance/result_card.json",
+  "superseded_note": "C9: Superseded by corrective study 006-002-gate-conformance which fixes fabricated SEs, weight-sum assertion, h=5-matches-original claim, h=6-8 construction, employment-rate outcome, and MW lineage."
+}

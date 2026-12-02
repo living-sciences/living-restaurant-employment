@@ -1,0 +1,4 @@
+"arm","h","coef","se","n_obs","n_clusters","note"
+"AADHP-CBP (deposit)",0,-0.116715412224094,0.163079943210866,7306,47,"Full BCP event sample; full LP-DiD"
+"Published-CBP (cbp14-16co)",0,-1.49565370307708,1.10479615625715,6529,NA,"Published NAICS 7225 emp at h=0; pre-period from AADHP L1 (approximate)"
+"QCEW-BCP",0,0.0287374084000582,0.0755467612033311,3226,47,"Full BCP event sample; full LP-DiD"

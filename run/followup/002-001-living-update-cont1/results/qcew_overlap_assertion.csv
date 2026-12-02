@@ -1,0 +1,2 @@
+years_checked,n_mismatches,max_diff,conclusion
+2014-2019,0,0.0,EXACT_MATCH: singlefiles and API slices agree on all 2014-2019 non-suppressed cells

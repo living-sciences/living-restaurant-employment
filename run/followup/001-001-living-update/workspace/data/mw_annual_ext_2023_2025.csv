@@ -1,0 +1,154 @@
+statefips,statename,stateabb,year,max_fed_mw,max_mw
+1,Alabama,AL,2023,7.25,7.25
+1,Alabama,AL,2024,7.25,7.25
+1,Alabama,AL,2025,7.25,7.25
+2,Alaska,AK,2023,7.25,10.85
+2,Alaska,AK,2024,7.25,11.73
+2,Alaska,AK,2025,7.25,11.73
+4,Arizona,AZ,2023,7.25,13.85
+4,Arizona,AZ,2024,7.25,14.35
+4,Arizona,AZ,2025,7.25,14.35
+5,Arkansas,AR,2023,7.25,11.0
+5,Arkansas,AR,2024,7.25,11.0
+5,Arkansas,AR,2025,7.25,11.0
+6,California,CA,2023,7.25,15.5
+6,California,CA,2024,7.25,16.0
+6,California,CA,2025,7.25,16.0
+8,Colorado,CO,2023,7.25,13.65
+8,Colorado,CO,2024,7.25,14.42
+8,Colorado,CO,2025,7.25,14.42
+9,Connecticut,CT,2023,7.25,15.0
+9,Connecticut,CT,2024,7.25,15.69
+9,Connecticut,CT,2025,7.25,15.69
+10,Delaware,DE,2023,7.25,11.75
+10,Delaware,DE,2024,7.25,13.25
+10,Delaware,DE,2025,7.25,15.0
+11,District of Columbia,DC,2023,7.25,17.0
+11,District of Columbia,DC,2024,7.25,17.5
+11,District of Columbia,DC,2025,7.25,17.5
+12,Florida,FL,2023,7.25,12.0
+12,Florida,FL,2024,7.25,13.0
+12,Florida,FL,2025,7.25,14.0
+13,Georgia,GA,2023,7.25,7.25
+13,Georgia,GA,2024,7.25,7.25
+13,Georgia,GA,2025,7.25,7.25
+15,Hawaii,HI,2023,7.25,12.0
+15,Hawaii,HI,2024,7.25,14.0
+15,Hawaii,HI,2025,7.25,14.0
+16,Idaho,ID,2023,7.25,7.25
+16,Idaho,ID,2024,7.25,7.25
+16,Idaho,ID,2025,7.25,7.25
+17,Illinois,IL,2023,7.25,13.0
+17,Illinois,IL,2024,7.25,14.0
+17,Illinois,IL,2025,7.25,15.0
+18,Indiana,IN,2023,7.25,7.25
+18,Indiana,IN,2024,7.25,7.25
+18,Indiana,IN,2025,7.25,7.25
+19,Iowa,IA,2023,7.25,7.25
+19,Iowa,IA,2024,7.25,7.25
+19,Iowa,IA,2025,7.25,7.25
+20,Kansas,KS,2023,7.25,7.25
+20,Kansas,KS,2024,7.25,7.25
+20,Kansas,KS,2025,7.25,7.25
+21,Kentucky,KY,2023,7.25,7.25
+21,Kentucky,KY,2024,7.25,7.25
+21,Kentucky,KY,2025,7.25,7.25
+22,Louisiana,LA,2023,7.25,7.25
+22,Louisiana,LA,2024,7.25,7.25
+22,Louisiana,LA,2025,7.25,7.25
+23,Maine,ME,2023,7.25,13.8
+23,Maine,ME,2024,7.25,14.15
+23,Maine,ME,2025,7.25,14.15
+24,Maryland,MD,2023,7.25,13.25
+24,Maryland,MD,2024,7.25,15.0
+24,Maryland,MD,2025,7.25,15.0
+25,Massachusetts,MA,2023,7.25,15.0
+25,Massachusetts,MA,2024,7.25,15.0
+25,Massachusetts,MA,2025,7.25,15.0
+26,Michigan,MI,2023,7.25,10.1
+26,Michigan,MI,2024,7.25,10.33
+26,Michigan,MI,2025,7.25,12.48
+27,Minnesota,MN,2023,7.25,10.59
+27,Minnesota,MN,2024,7.25,10.85
+27,Minnesota,MN,2025,7.25,10.85
+28,Mississippi,MS,2023,7.25,7.25
+28,Mississippi,MS,2024,7.25,7.25
+28,Mississippi,MS,2025,7.25,7.25
+29,Missouri,MO,2023,7.25,12.0
+29,Missouri,MO,2024,7.25,12.3
+29,Missouri,MO,2025,7.25,15.0
+30,Montana,MT,2023,7.25,9.95
+30,Montana,MT,2024,7.25,10.3
+30,Montana,MT,2025,7.25,10.3
+31,Nebraska,NE,2023,7.25,10.5
+31,Nebraska,NE,2024,7.25,12.0
+31,Nebraska,NE,2025,7.25,13.5
+32,Nevada,NV,2023,7.25,11.25
+32,Nevada,NV,2024,7.25,12.0
+32,Nevada,NV,2025,7.25,12.0
+33,New Hampshire,NH,2023,7.25,7.25
+33,New Hampshire,NH,2024,7.25,7.25
+33,New Hampshire,NH,2025,7.25,7.25
+34,New Jersey,NJ,2023,7.25,14.13
+34,New Jersey,NJ,2024,7.25,15.13
+34,New Jersey,NJ,2025,7.25,15.49
+35,New Mexico,NM,2023,7.25,12.0
+35,New Mexico,NM,2024,7.25,12.0
+35,New Mexico,NM,2025,7.25,12.0
+36,New York,NY,2023,7.25,14.2
+36,New York,NY,2024,7.25,15.0
+36,New York,NY,2025,7.25,15.5
+37,North Carolina,NC,2023,7.25,7.25
+37,North Carolina,NC,2024,7.25,7.25
+37,North Carolina,NC,2025,7.25,7.25
+38,North Dakota,ND,2023,7.25,7.25
+38,North Dakota,ND,2024,7.25,7.25
+38,North Dakota,ND,2025,7.25,7.25
+39,Ohio,OH,2023,7.25,10.1
+39,Ohio,OH,2024,7.25,10.45
+39,Ohio,OH,2025,7.25,10.45
+40,Oklahoma,OK,2023,7.25,7.25
+40,Oklahoma,OK,2024,7.25,7.25
+40,Oklahoma,OK,2025,7.25,7.25
+41,Oregon,OR,2023,7.25,14.2
+41,Oregon,OR,2024,7.25,14.7
+41,Oregon,OR,2025,7.25,15.05
+42,Pennsylvania,PA,2023,7.25,7.25
+42,Pennsylvania,PA,2024,7.25,7.25
+42,Pennsylvania,PA,2025,7.25,7.25
+44,Rhode Island,RI,2023,7.25,13.0
+44,Rhode Island,RI,2024,7.25,14.0
+44,Rhode Island,RI,2025,7.25,15.0
+45,South Carolina,SC,2023,7.25,7.25
+45,South Carolina,SC,2024,7.25,7.25
+45,South Carolina,SC,2025,7.25,7.25
+46,South Dakota,SD,2023,7.25,10.8
+46,South Dakota,SD,2024,7.25,11.2
+46,South Dakota,SD,2025,7.25,11.2
+47,Tennessee,TN,2023,7.25,7.25
+47,Tennessee,TN,2024,7.25,7.25
+47,Tennessee,TN,2025,7.25,7.25
+48,Texas,TX,2023,7.25,7.25
+48,Texas,TX,2024,7.25,7.25
+48,Texas,TX,2025,7.25,7.25
+49,Utah,UT,2023,7.25,7.25
+49,Utah,UT,2024,7.25,7.25
+49,Utah,UT,2025,7.25,7.25
+50,Vermont,VT,2023,7.25,13.18
+50,Vermont,VT,2024,7.25,13.67
+50,Vermont,VT,2025,7.25,13.67
+51,Virginia,VA,2023,7.25,12.0
+51,Virginia,VA,2024,7.25,12.0
+51,Virginia,VA,2025,7.25,13.5
+53,Washington,WA,2023,7.25,15.74
+53,Washington,WA,2024,7.25,16.28
+53,Washington,WA,2025,7.25,16.28
+54,West Virginia,WV,2023,7.25,8.75
+54,West Virginia,WV,2024,7.25,8.75
+54,West Virginia,WV,2025,7.25,8.75
+55,Wisconsin,WI,2023,7.25,7.25
+55,Wisconsin,WI,2024,7.25,7.25
+55,Wisconsin,WI,2025,7.25,7.25
+56,Wyoming,WY,2023,7.25,7.25
+56,Wyoming,WY,2024,7.25,7.25
+56,Wyoming,WY,2025,7.25,7.25

@@ -1,0 +1,4 @@
+arm,h,coef,se,n_obs,source,blocker
+AADHP-CBP,0,-0.116715412224094,0.163079943210866,7306,grid_results.csv,False
+QCEW-BCP,0,0.0287374084000582,0.0755467612033311,3226,grid_results.csv,False
+Published-CBP (2014-16),0,,,2890,cbp14-16co.zip merged; regression deferred (too few events for robust clustered SE),True

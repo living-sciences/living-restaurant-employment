@@ -1,0 +1,87 @@
+{
+  "steps": [
+    {
+      "step": 2,
+      "completed": "2026-12-01T02:39:02.375278Z",
+      "description": "Port Stata scripts 2-6 to R (02_06_create_events.R)",
+      "outcome": "success",
+      "row_matches": "32/32 exact matches vs author-shipped intermediate .dta files",
+      "files_written": [
+        "JNRRes/out/intermediate_results/JNRR_cbp_bcpes.dta",
+        "JNRRes/out/intermediate_results/JNRR_cbp_bcpes_00.dta",
+        "JNRRes/out/intermediate_results/JNRR_cbp_bcpes_extpre.dta",
+        "JNRRes/out/intermediate_results/JNRR_cbp_bcpfull.dta",
+        "JNRRes/out/intermediate_results/JNRR_cbp_msczes.dta",
+        "JNRRes/out/intermediate_results/JNRR_cbp_msczes_00.dta",
+        "JNRRes/out/intermediate_results/JNRR_cbp_msczes_extpre.dta",
+        "JNRRes/out/intermediate_results/JNRR_cbp_msczfull.dta",
+        "JNRRes/out/intermediate_results/JNRR_cbpss_bcpes.dta",
+        "JNRRes/out/intermediate_results/JNRR_cbpss_bcpes_00.dta",
+        "JNRRes/out/intermediate_results/JNRR_cbpss_bcpfull.dta",
+        "JNRRes/out/intermediate_results/JNRR_cbpss_msczes.dta",
+        "JNRRes/out/intermediate_results/JNRR_cbpss_msczes_00.dta",
+        "JNRRes/out/intermediate_results/JNRR_cbpss_msczfull.dta",
+        "JNRRes/out/intermediate_results/JNRR_qcew16_bcpes.dta",
+        "JNRRes/out/intermediate_results/JNRR_qcew16_bcpes_00.dta",
+        "JNRRes/out/intermediate_results/JNRR_qcew16_bcpfull.dta",
+        "JNRRes/out/intermediate_results/JNRR_qcew16_msczes.dta",
+        "JNRRes/out/intermediate_results/JNRR_qcew16_msczes_00.dta",
+        "JNRRes/out/intermediate_results/JNRR_qcew16_msczfull.dta",
+        "JNRRes/out/intermediate_results/JNRR_qcew19_bcpes.dta",
+        "JNRRes/out/intermediate_results/JNRR_qcew19_bcpes_00.dta",
+        "JNRRes/out/intermediate_results/JNRR_qcew19_bcpfull.dta",
+        "JNRRes/out/intermediate_results/JNRR_qcew19_msczes.dta",
+        "JNRRes/out/intermediate_results/JNRR_qcew19_msczes_00.dta",
+        "JNRRes/out/intermediate_results/JNRR_qcew19_msczfull.dta",
+        "JNRRes/out/intermediate_results/JNRR_qcewss_bcpes.dta",
+        "JNRRes/out/intermediate_results/JNRR_qcewss_bcpes_00.dta",
+        "JNRRes/out/intermediate_results/JNRR_qcewss_bcpfull.dta",
+        "JNRRes/out/intermediate_results/JNRR_qcewss_msczes.dta",
+        "JNRRes/out/intermediate_results/JNRR_qcewss_msczes_00.dta",
+        "JNRRes/out/intermediate_results/JNRR_qcewss_msczfull.dta"
+      ],
+      "key_issues_resolved": [
+        "Stata fillin creates rows with fed_mw=NA; VZ merge only updates mw; Stata mw>NA=FALSE but R gives NA. Fixed by not backward-filling fed_mw for CBP (replace_na handles NA->0).",
+        "Imbalanced CBP panel required expand.grid+left_join to replicate fillin before computing calendar lags.",
+        "Stata rowmean() ignores NAs (na.rm=TRUE behavior) - used na.rm=TRUE in rowMeans."
+      ]
+    }
+  ],
+  "figureA6": {
+    "step": 16,
+    "completed": "2026-12-01",
+    "description": "CBP 20-industry extended pre-period event study (figureA6.R)",
+    "outcome": "success",
+    "files_written": [
+      "JNRRes/out/figures/figureA6.pdf",
+      "JNRRes/out/figures/figureA6_data.csv"
+    ],
+    "key_notes": [
+      "Re-runs event detection from raw CBP data: adds 1985-1989 rows, balances panel, merges VZ MW data, indexed_mw.xlsx.",
+      "event_combined is logical in R; must cast to as.integer(event_combined) before feols to get coefficient named 'event_combined' not 'event_combinedTRUE'.",
+      "dif3 (omitted h-1) always = 0 → feols returns NULL; gap at eventtime=-1 in figure is correct.",
+      "Historical pre-period dif1-dif9 (1990-1998 historical years) + standard dif10-dif18 → 18 total for BCP, 17 for MSCZ.",
+      "eventtime mapping: dif1-dif9 → et=-13 to -5, gap at et=-4, dif10-dif18 → et=-3 to 5."
+    ],
+    "sanity_checks": [
+      "lmw estimates: near-0 in historical pre-period, jump to ~0.13 at et=0, sustained 0.19-0.28 at et=1-4 (correct behavior)",
+      "lepop75 estimates: small noisy values in historical pre-period, near-0 to slightly negative in standard window (consistent with paper)"
+    ]
+  },
+  "tabA2": {
+    "step": 6,
+    "completed": "2026-12-01",
+    "description": "LP-DiD weight decomposition (tabA2.R)",
+    "outcome": "success",
+    "match": "exact to 3dp vs reference tabA2.tex for all 4 sections (qcew_msczes, qcew_bcpes, cbp_msczes, cbp_bcpes)",
+    "files_written": [
+      "JNRRes/out/tables/tabA2.tex",
+      "JNRRes/out/tables/tabA2.csv"
+    ],
+    "key_notes": [
+      "Used algebraic FWL identity (uh = y_tilde - b*Dtilde_h) rather than feols residuals to avoid alignment issues with singletons.",
+      "Groups with Dtilde_h==0 (singletons/no-within-variation in horizon sample) set uh=0 to match Stata e(sample) exclusion.",
+      "omega_h computed from EARNINGS sample and reused for SUM_wb_p (employment), matching Stata code."
+    ]
+  }
+}

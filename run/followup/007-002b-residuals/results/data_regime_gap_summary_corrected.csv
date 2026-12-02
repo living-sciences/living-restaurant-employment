@@ -1,0 +1,9 @@
+metric,value,source
+correlation_log_emp,0.8937,triple_overlap_matched.csv log-emp correlation (unchanged from 006)
+mean_log_diff_aadhp_minus_pub,0.3017,triple_overlap_matched.csv mean log(AADHP/pub) (unchanged from 006)
+n_G_flag_obs,2157.0,triple_overlap_matched.csv noise_flag_pub == G count (corrected; was 0 in 006)
+n_H_flag_obs,510.0,triple_overlap_matched.csv noise_flag_pub == H count (corrected; was 0 in 006)
+n_J_flag_obs,95.0,triple_overlap_matched.csv noise_flag_pub == J count (corrected; was 0 in 006)
+n_D_suppressed_obs,96.0,triple_overlap_matched.csv noise_flag_pub == D (disclosure-suppressed) count (corrected; was 0 in 006)
+n_S_missing_obs,32.0,triple_overlap_matched.csv noise_flag_pub == S (builder fillna) count (corrected; was 0 in 006)
+n_total_matched_obs,2890.0,triple_overlap_matched.csv total obs with non-NA noise_flag_pub

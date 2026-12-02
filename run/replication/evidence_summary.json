@@ -1,0 +1,8 @@
+{
+  "timestamp": "2026-12-01T02:39:09.656045+00:00",
+  "platform": "Linux 6.8.0-1070-azure (dev box sai-devbox, 2 vCPU / 8 GB)",
+  "r_version": "Rscript (R) version 4.6.2 (2026-10-29)",
+  "packages": "haven=2.5.5,dplyr=1.2.1,tidyr=1.3.2,readxl=1.6.0,zoo=1.9.1,fixest=0.14.2",
+  "stata_available": false,
+  "stata_substitution": "feols (fixest) for reghdfe/ivreghdfe; R for all Stata scripts"
+}

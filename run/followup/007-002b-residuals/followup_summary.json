@@ -1,0 +1,113 @@
+{
+  "schema": "sai.followup.summary/v1",
+  "study_id": "007-002b-residuals",
+  "instruction_summary": "Close three residuals from 006-002-gate-conformance: R-1 MO-2025 panel fix and affected rerun, R-2 lane-log correction pointer and C7 CSV header, R-3 four reporting slips.",
+  "completed": true,
+  "date_completed": "2026-12-01",
+  "parent_study": "006-002-gate-conformance",
+  "steps": [
+    {
+      "id": "R1",
+      "label": "MO-2025 panel fix and affected rerun",
+      "status": "done",
+      "script": "workspace/01_fix_panels.py + workspace/05_create_events_h8.R + workspace/06_lpdid_grid_h8.R + workspace/07_e2_continuous.R",
+      "outputs": [
+        "workspace/data/mw_annual_full_1974_2025.csv (MO 2025: 15.00→12.30)",
+        "workspace/data/mw_annual_ext_2023_2025.csv (same fix)",
+        "results/grid_results.csv (288 cells; 16 h=6 QCEW changed)",
+        "results/grid_before_after.csv (before/after comparison)",
+        "results/e2_elasticity.csv (unchanged)",
+        "results/panel_hash_note.md"
+      ],
+      "note": "16 QCEW h=6 cells changed marginally (max |Δ|=0.019 at QCEW MSCZ wtd h=6). CBP BCP unaffected. QCEW E2 unaffected. Same 52 QCEW events."
+    },
+    {
+      "id": "R2a",
+      "label": "Lane-log correction pointer fix",
+      "status": "done",
+      "script": "none — card_corrections.csv row addition",
+      "outputs": ["results/card_corrections.csv row C9-03"],
+      "note": "006 report §C9 cited C9-01 (column rename) as lane-log discrepancy pointer. New row C9-03 is the correct pointer. Lane log file not accessible in workspace; discrepancy is documented."
+    },
+    {
+      "id": "R2b",
+      "label": "C7 disclosure note in grid CSV header",
+      "status": "done",
+      "script": "none — file edit",
+      "outputs": ["results/grid_results.csv (C7-DISCLOSURE comment prepended)"],
+      "note": "exCOVID construction disclosed in CSV header: drops event cohorts 2020-21 only; CBP full-window exCOVID cells identical to allYrs."
+    },
+    {
+      "id": "R3a",
+      "label": "Fix h=8 employment-rate value in C4 table",
+      "status": "done",
+      "script": "none — documentation correction",
+      "outputs": ["results/card_corrections.csv row R3a-01"],
+      "note": "h=8 CBP BCP employment rate: −0.247/0.085 (h=7 value) → correct −0.236/0.086. CSV was always correct."
+    },
+    {
+      "id": "R3b",
+      "label": "Fix C5a J-flag baseline pairing",
+      "status": "done",
+      "script": "none — documentation correction",
+      "outputs": ["results/card_corrections.csv row R3b-01"],
+      "note": "Coherent same-run pair: −0.1339→−0.1175, Δ=0.016 (not −0.1234→−0.1175 mixing 004/006 runs). Magnitude unchanged."
+    },
+    {
+      "id": "R3c",
+      "label": "Recompute data_regime_gap_summary.csv noise-flag counts",
+      "status": "done",
+      "script": "workspace/01_fix_panels.py (noise-flag section)",
+      "outputs": ["results/data_regime_gap_summary_corrected.csv"],
+      "note": "Bug: used noise_flag column (all NaN, AADHP CBP). Correct column: noise_flag_pub. G=2157, H=510, J=95, D=96, S=32."
+    },
+    {
+      "id": "R3d",
+      "label": "Make item5b/item5c framing consistent",
+      "status": "done",
+      "script": "none — documentation correction",
+      "outputs": ["results/card_corrections.csv row R3d-01"],
+      "note": "item5b = two-way AADHP-CBP vs QCEW (published-CBP blocked by pre-period mismatch); item5c = approximate three-way with caveated published-CBP estimate."
+    }
+  ],
+  "key_results": {
+    "R1_qcew_bcp_h6_unwtd_after": {"coef": -0.1004, "se": null, "note": "was -0.0983; Δ=-0.002"},
+    "R1_qcew_mscz_h6_wtd_after": {"coef": -0.1488, "se": null, "note": "was -0.1298; Δ=-0.019; largest change"},
+    "R1_cbp_bcp_changed_cells": 0,
+    "R1_qcew_e2_changed": false,
+    "R3a_h8_emprate_cbp_bcp": {"coef": -0.236, "se": 0.086, "note": "correct; was −0.247/0.085 in 006 report"},
+    "R3b_jflag_coherent_baseline": {"all_flags_h0": -0.1339, "excl_J_h0": -0.1175, "delta": 0.016},
+    "R3c_noise_flag_G": 2157,
+    "R3c_noise_flag_H": 510,
+    "R3c_noise_flag_J": 95,
+    "R3c_noise_flag_D": 96,
+    "R3c_noise_flag_S": 32
+  },
+  "comparison_to_006": {
+    "grid_cells_changed": 16,
+    "grid_cells_changed_description": "All 16 are QCEW h=6 cells; CBP BCP/MSCZ unchanged",
+    "max_coef_change": 0.019,
+    "max_coef_change_cell": "QCEW MSCZ wtd full allYrs h=6",
+    "headline_cbp_bcp_h0": "unchanged from 006 (−0.117, SE 0.162, p≈0.53)"
+  },
+  "artifacts": [
+    "report.md",
+    "findings.md",
+    "result_card.json",
+    "followup_summary.json",
+    "results/card_corrections.csv",
+    "results/panel_hash_note.md",
+    "results/grid_results.csv",
+    "results/grid_before_after.csv",
+    "results/e2_elasticity.csv",
+    "results/data_regime_gap_summary_corrected.csv"
+  ],
+  "deviations": [
+    {
+      "id": "dev-1",
+      "category": "mw_data_gap",
+      "description": "MO 2025 correct value: carry-forward 12.30 (2024) per 006 C6. Actual 2025 step (13.75) not determinable from staging data."
+    }
+  ],
+  "remaining": []
+}

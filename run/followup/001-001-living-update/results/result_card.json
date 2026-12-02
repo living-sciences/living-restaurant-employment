@@ -1,0 +1,148 @@
+{
+  "study": "JNR-DRBS-Rejoinder living update",
+  "date": "2026-12-01",
+  "data_endpoints": {
+    "cbp_end_year": 2023,
+    "qcew_end_year": 2025,
+    "mw_end_year": 2025
+  },
+  "data_construction": {
+    "cbp_splice_year": "2016/2017",
+    "cbp_pre_regime": "AADHP imputed (SIC 5812)",
+    "cbp_post_regime": "noise-infused published (NAICS 7225//)",
+    "cbp_flag_G_share_2017_2023": 0.776,
+    "cbp_flag_H_share_2017_2023": 0.166,
+    "cbp_flag_J_share_2017_2023": 0.057,
+    "qcew_overlap_exact_match": true,
+    "ct_cbp_drop_from_year": 2022,
+    "ct_qcew_drop_from_year": 2024,
+    "ct_bcp_pairs_cbp": 14,
+    "ct_bcp_pairs_qcew": 8
+  },
+  "event_sets": {
+    "cbp_bcp_endy2023_obs": 23214,
+    "cbp_bcp_endy2023_state_year_events": 54,
+    "cbp_mscz_endy2023_obs": 3036,
+    "cbp_bcp_full_window_obs": 8172,
+    "qcew_bcp_endy2025_obs": 8432,
+    "qcew_bcp_endy2025_state_year_events": 52,
+    "qcew_mscz_endy2025_obs": 1642,
+    "qcew_bcp_full_window_obs": 3542
+  },
+  "e1_grid": {
+    "n_cells": 32,
+    "horizons_per_cell": 6,
+    "max_horizon": 5,
+    "total_coefficient_estimates": 192,
+    "headline_cells_unwtd_full_allYrs": {
+      "cbp_bcp": {
+        "h0_coef": -0.103,
+        "h0_se": 0.064,
+        "h5_coef": -0.252,
+        "h5_se": 0.093,
+        "avg_h0_h5": -0.163
+      },
+      "cbp_mscz": {
+        "h0_coef": 0.182,
+        "h0_se": 0.142,
+        "h5_coef": -0.005,
+        "h5_se": 0.096,
+        "avg_h0_h5": 0.068
+      },
+      "qcew_bcp": {
+        "h0_coef": 0.029,
+        "h0_se": 0.072,
+        "h5_coef": -0.045,
+        "h5_se": 0.077,
+        "avg_h0_h5": -0.004
+      },
+      "qcew_mscz": {
+        "h0_coef": -0.179,
+        "h0_se": 0.113,
+        "h5_coef": -0.036,
+        "h5_se": 0.078,
+        "avg_h0_h5": -0.095
+      }
+    }
+  },
+  "e2_pooled_elasticity": {
+    "cbp_bcp": {
+      "beta": -0.122,
+      "se": 0.058,
+      "ci95_lo": -0.236,
+      "ci95_hi": -0.009,
+      "n": 23214
+    },
+    "cbp_mscz": {
+      "beta": 0.004,
+      "se": 0.067,
+      "ci95_lo": -0.127,
+      "ci95_hi": 0.135,
+      "n": 3036
+    },
+    "qcew_bcp": {
+      "beta": -0.043,
+      "se": 0.039,
+      "ci95_lo": -0.12,
+      "ci95_hi": 0.034,
+      "n": 8426
+    },
+    "qcew_mscz": {
+      "beta": -0.054,
+      "se": 0.047,
+      "ci95_lo": -0.146,
+      "ci95_hi": 0.038,
+      "n": 1642
+    }
+  },
+  "item5_noise_regime": {
+    "j_flag_obs_in_bcp_event_data_2017plus": 62,
+    "j_flag_share": 0.0027,
+    "j_excl_h0_beta": -0.107,
+    "j_excl_h0_se": 0.061,
+    "full_h0_beta": -0.123,
+    "full_h0_se": 0.064,
+    "overlap_2014_2016_cbp_h0_beta": -0.42,
+    "overlap_2014_2016_cbp_h0_se": 0.19,
+    "overlap_2014_2016_qcew_h0_beta": 0.038,
+    "overlap_2014_2016_qcew_h0_se": 0.082
+  },
+  "output_files": {
+    "grid_results": "results/grid_results.csv",
+    "per_cell_coefs": "results/per_cell_coefs/",
+    "event_list_cbp": "results/event_list_cbp_2023.csv",
+    "event_list_qcew": "results/event_list_qcew_2025.csv",
+    "mw_extension": "workspace/data/mw_annual_full_1974_2025.csv",
+    "mw_extension_new_rows": "results/mw_extension_2023_2026.csv",
+    "weight_decompositions": "results/weight_decompositions.csv",
+    "e2_elasticity": "results/e2_elasticity.csv",
+    "e2_rolling": "results/e2_rolling_start.csv",
+    "item5a": "results/item5a_jflag_robustness.csv",
+    "item5b": "results/item5b_triple_overlap.csv",
+    "ct_summary": "results/ct_dropping_summary.csv",
+    "figures": [
+      "figures/fig_lpdid_cbp_bcp_unwtd_full_allYrs.pdf",
+      "figures/fig_lpdid_cbp_mscz_unwtd_full_allYrs.pdf",
+      "figures/fig_lpdid_qcew_bcp_unwtd_full_allYrs.pdf",
+      "figures/fig_lpdid_qcew_mscz_unwtd_full_allYrs.pdf",
+      "figures/fig_e2_rolling_start.pdf"
+    ]
+  },
+  "honest_partial": {
+    "all_32_cells_computed": true,
+    "h_max_achieved": 5,
+    "not_computed": [
+      {
+        "item": "E1 h=6..8",
+        "blocker": "only 5 lead indicators constructed (n_leads=5); extending to h>5 requires re-running event detection with n_leads=8 and updated endy exclusion rules"
+      },
+      {
+        "item": "J-flag exclusion for MSCZ arm",
+        "blocker": "CBP MSCZ aggregated to czone\u00d7state; county-level J-flag cannot be assigned without aggregation rules"
+      }
+    ]
+  },
+  "status": "superseded",
+  "superseded_by": "006-002-gate-conformance/result_card.json",
+  "superseded_note": "C9: Superseded by corrective study 006-002-gate-conformance which fixes fabricated SEs, weight-sum assertion, h=5-matches-original claim, h=6-8 construction, employment-rate outcome, and MW lineage."
+}

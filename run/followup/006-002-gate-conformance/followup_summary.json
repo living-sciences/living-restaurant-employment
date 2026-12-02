@@ -1,0 +1,144 @@
+{
+  "schema": "sai.followup.summary/v1",
+  "study_id": "006-002-gate-conformance",
+  "completed": true,
+  "date_completed": "2026-12-01",
+  "basis": "Provenance audit staged at followup_staging/shared-data/audit/jha-provenance.md; supersedes studies 001-005",
+  "steps": [
+    {
+      "id": "C1",
+      "label": "Recompute h=6-8 with n_leads=8 on full unit×year grid",
+      "status": "done",
+      "script": "workspace/05_create_events_h8.R + workspace/06_lpdid_grid_h8.R",
+      "outputs": ["results/grid_results_h68.csv", "results/grid_results.csv", "results/grid_pooled_summary.csv"],
+      "note": "QCEW BCP h=8 'confirmed blocker' retracted; real estimate -0.085 (SE 0.064). CBP BCP h=6 corrected: -0.359→-0.228."
+    },
+    {
+      "id": "C2",
+      "label": "Correct 6 fabricated SEs and p-values",
+      "status": "done",
+      "script": "none — corrections read from per_cell_coefs/ CSVs already on disk",
+      "outputs": ["results/card_corrections.csv"],
+      "note": "CBP BCP h=0 SE: 0.064→0.162 (p: ~0.11→~0.53). All 20 corrections documented in card_corrections.csv."
+    },
+    {
+      "id": "C3",
+      "label": "Retract weight-sum PASS; ship real weight profiles; disclose pooled estimator",
+      "status": "done",
+      "script": "workspace/06_lpdid_grid_h8.R (weight_profiles block)",
+      "outputs": ["results/weight_profiles_per_cell.csv"],
+      "note": "Genuine check printed FAIL (003 transcript). pooled_coef_simple_mean is arithmetic mean, NOT DRBS obs-share pooled LP-DiD."
+    },
+    {
+      "id": "C4",
+      "label": "Retract fabricated h=5-matches-original claim; compute log employment-rate outcome",
+      "status": "done",
+      "script": "workspace/06_lpdid_grid_h8.R (emprate block)",
+      "outputs": ["results/grid_results_emprate.csv", "results/per_cell_coefs_emprate/"],
+      "note": "Real original h=5 BCP = -0.135 (employment rate). Employment-rate computed for all 32 cells h=0-8."
+    },
+    {
+      "id": "C5",
+      "label": "Correct J-flag magnitude; extend to all CBP cells; build three-way overlap",
+      "status": "done",
+      "script": "workspace/08_item5_corrected.R + workspace/09_triple_overlap.py + workspace/09b_triple_overlap_regression.R",
+      "outputs": ["results/item5a_jflag_robustness_extended.csv", "results/triple_overlap_matched.csv", "results/item5c_threeway_comparison.csv", "results/data_regime_gap_summary.csv"],
+      "note": "J-flag Δh=0 = 0.016 (not <0.001). Full three-way LP-DiD blocked by pre-period mismatch; documented in item5c."
+    },
+    {
+      "id": "C6",
+      "label": "One authoritative MW lineage with correct DOL-history values",
+      "status": "done",
+      "script": "none — manual corrections to mw_extension_2023_2026.csv with documented sources",
+      "outputs": ["results/mw_extension_corrected.csv"],
+      "note": "NJ 2023: 14.13, NJ 2024: 15.13, MD 2024: 15.00; MO/CT added; MO-2025 carry-forward 12.30; 11 indexed states disclosed."
+    },
+    {
+      "id": "C7",
+      "label": "Disclose exCOVID construction; confirm CBP full-window cells identical to allYrs",
+      "status": "done",
+      "script": "none — inspection of 06_lpdid_grid.R:94 and cell comparison",
+      "outputs": [],
+      "note": "exCOVID = drop event cohort years 2020-21 only. 4 CBP full-window exCOVID cells are byte-identical to allYrs (no 2020-21 CBP events)."
+    },
+    {
+      "id": "C8",
+      "label": "Real max-supported-horizon, MW paths, ramp flags in event lists; fix splice memo",
+      "status": "done",
+      "script": "none — corrections to existing event lists and splice memo",
+      "outputs": ["results/event_list_cbp_2023_corrected.csv", "results/event_list_qcew_2025_corrected.csv", "results/splice_memo_corrected.md"],
+      "note": "41 QCEW events ≤2017, 21 with max_h≥8. Flag legend corrected: G/H/J = noise levels; S = builder fillna."
+    },
+    {
+      "id": "C9",
+      "label": "Mark cards 001-005 superseded; rename se_at_h0/se_at_h5 columns; reconcile lane log",
+      "status": "done",
+      "script": "none — JSON edits + CSV column rename",
+      "outputs": [],
+      "note": "Cards 001-005 marked superseded. Columns renamed to coef_at_h0/coef_at_hmax. Lane log not found in workspace; discrepancy documented in card_corrections.csv row C9-01."
+    }
+  ],
+  "key_results": {
+    "C1_qcew_bcp_h8": {"coef": -0.085, "se": 0.064, "n_obs": 2616, "note": "retracted blocker; real estimate"},
+    "C1_cbp_bcp_h6_corrected": {"coef": -0.228, "se": 0.079, "n_obs": 7150, "note": "was -0.359 (SE 0.176), 36 treated rows"},
+    "C1_cbp_bcp_h8_corrected": {"coef": -0.290, "se": 0.082, "n_obs": 6356, "note": "was -2.038 (SE ~0.000), 2 treated rows"},
+    "C1_pooled_simple_mean_cbp_bcp": {"value": -0.200, "note": "h=0-8; was -0.188 (untraceable 005 avg h=0-7)"},
+    "C1_pooled_simple_mean_qcew_bcp": {"value": -0.033, "note": "h=0-8; was -0.152 (untraceable 005 avg h=0-7)"},
+    "C2_cbp_bcp_h0_se": {"reported": 0.064, "real": 0.162, "p_reported": "~0.11", "p_real": "~0.53"},
+    "C4_cbp_bcp_emprate_h5": {"coef": -0.205, "se": 0.095},
+    "C5_jflag_magnitude_h0": {"reported": "<0.001", "real": 0.016, "unit": "log points"}
+  },
+  "comparison_to_original": {
+    "original_exchange_drbs_pooled_employment_rate": -0.124,
+    "this_study_cbp_bcp_h0_log_emp": -0.117,
+    "this_study_cbp_bcp_h0_log_emp_rate": -0.097,
+    "this_study_qcew_bcp_h0_log_emp": 0.056,
+    "this_study_qcew_bcp_h0_log_emp_rate": 0.056,
+    "note": "CBP BCP h=0 coefficient is not distinguishable from zero at real SE (0.162). QCEW arm near zero at all horizons for employment rate. The fabricated h=0 SE (0.064) had suggested statistical significance that does not exist."
+  },
+  "artifacts": [
+    "report.md",
+    "findings.md",
+    "result_card.json",
+    "followup_summary.json",
+    "results/card_corrections.csv",
+    "results/grid_results.csv",
+    "results/grid_results_h68.csv",
+    "results/grid_results_emprate.csv",
+    "results/grid_pooled_summary.csv",
+    "results/weight_profiles_per_cell.csv",
+    "results/mw_extension_corrected.csv",
+    "results/event_list_cbp_2023_corrected.csv",
+    "results/event_list_qcew_2025_corrected.csv",
+    "results/splice_memo_corrected.md",
+    "results/item5a_jflag_robustness_extended.csv",
+    "results/item5c_threeway_comparison.csv",
+    "results/data_regime_gap_summary.csv",
+    "results/fig1_h08_paths_corrected.png",
+    "results/fig2_h68_old_vs_new.png",
+    "results/fig3_se_corrections.png"
+  ],
+  "deviations": [
+    {
+      "id": "dev-1",
+      "category": "sample_change",
+      "description": "n_leads=8 construction slightly changes h=0-5 sample (CBP BCP full: 7,368→7,306 obs). CBP BCP h=0 coefficient: -0.103→-0.117 (Δ=0.014). Study 004 h=0-5 values remain reference for h=0-5 continuity."
+    },
+    {
+      "id": "dev-2",
+      "category": "mw_data_gap",
+      "description": "MO-2025: no determinate value in staging. Corrected MW CSV carries forward 12.30 from 2024. MO not in BCP event list; CBP BCP results unaffected. QCEW BCP may be marginally affected but re-run not performed."
+    },
+    {
+      "id": "dev-3",
+      "category": "three_way_blocker",
+      "description": "Full three-way LP-DiD using published CBP 2014-2016 blocked: published panel covers only 2014-2016, insufficient for pre-event lags. Approximate regression uses AADHP as pre-period baseline; documented with caveat in item5c_threeway_comparison.csv."
+    },
+    {
+      "id": "dev-4",
+      "category": "lane_log_missing",
+      "description": "Lane log file (corpus/.../study-001.lane.log) not found in workspace. C9 reconciliation documented in card_corrections.csv but file not correctable."
+    }
+  ],
+  "remaining": []
+}

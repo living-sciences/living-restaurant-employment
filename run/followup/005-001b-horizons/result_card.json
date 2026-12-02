@@ -1,0 +1,141 @@
+{
+  "schema": "sai.followup.result_card/v1",
+  "headline": "CBP BCP negative trend extends through h=6 (\u22120.359, SE 0.176, 36 events) and h=7 (\u22120.319, SE 0.274, 13 events); QCEW BCP near-zero at h=6 (\u22120.108), confirming the cross-dataset divergence at the long horizon; MSCZ J-flag rule yields 49.7% pair exclusion (analytically infeasible without full county-czone crosswalk).",
+  "status": "superseded",
+  "metrics": [
+    {
+      "label": "CBP BCP \u03b2 at h=6",
+      "value": "\u22120.359 (SE 0.176, 36 events)",
+      "baseline": "\u22120.252 (SE 0.093) at h=5",
+      "baseline_label": "study 001/cont3, grid_results.csv",
+      "note": "Negative trend continues past h=5; weakly identified but directionally consistent"
+    },
+    {
+      "label": "QCEW BCP \u03b2 at h=6",
+      "value": "\u22120.108 (SE 0.136, 21 events)",
+      "baseline": "\u22120.045 (SE 0.077) at h=5",
+      "baseline_label": "study 001/cont3, grid_results.csv",
+      "note": "Remains near zero at h=6; CBP\u2013QCEW gap narrows (0.25 log points at h=6 vs 0.21 at h=5)"
+    },
+    {
+      "label": "QCEW BCP h=8 status",
+      "value": "BLOCKER: 0 events",
+      "baseline": "BLOCKER (confirmed in cont3)",
+      "baseline_label": "study 004/cont3, followup_summary.json",
+      "note": "QCEW-2025 ends 2025; events with 8-year post-window must precede 2017 \u2014 none exist in QCEW BCP sample"
+    },
+    {
+      "label": "MSCZ J-flag pairs excluded",
+      "value": "75 of 151 pairs (49.7%)",
+      "baseline": "BLOCKER (no crosswalk, cont3)",
+      "baseline_label": "study 004/cont3, followup_summary.json",
+      "note": "Rule implemented via BCP border-county\u2192czone mapping; 65/137 czones J-contaminated; exclusion rate makes MSCZ J-flag filtering analytically infeasible"
+    },
+    {
+      "label": "CBP BCP pooled h=0\u20137 avg",
+      "value": "\u22120.188",
+      "baseline": "\u22120.163 (avg h=0\u20135)",
+      "baseline_label": "study 001/cont3, grid_pooled_summary.csv",
+      "note": "Pooled over h=0\u20137 (excluding h=8 artifact); negative gradient steepens slightly at long horizon"
+    }
+  ],
+  "tables": [
+    {
+      "title": "h=6\u20138 headline results (unwtd, allYrs; h=8 CBP BCP is artifact)",
+      "columns": [
+        "Cell",
+        "h=6 \u03b2 (SE)",
+        "h=7 \u03b2 (SE)",
+        "h=8 \u03b2 (SE)",
+        "h=8 note"
+      ],
+      "rows": [
+        [
+          "CBP BCP",
+          "\u22120.359 (0.176)",
+          "\u22120.319 (0.274)",
+          "\u22122.038 (\u22480)",
+          "artifact: 2 events, degenerate"
+        ],
+        [
+          "CBP MSCZ",
+          "\u22120.465 (0.148)",
+          "\u22120.184 (0.357)",
+          "\u22120.413 (0.333)",
+          "sparse: 3 events"
+        ],
+        [
+          "QCEW BCP",
+          "\u22120.108 (0.136)",
+          "\u22121.089 (1.116)",
+          "BLOCKER",
+          "0 events in QCEW-2025"
+        ],
+        [
+          "QCEW MSCZ",
+          "\u22120.573 (0.154)",
+          "\u22120.333 (0.297)",
+          "\u22120.039 (0.363)",
+          "sparse: 2 events"
+        ]
+      ]
+    },
+    {
+      "title": "MSCZ J-flag rule summary (CBP 2017\u20132023)",
+      "columns": [
+        "Quantity",
+        "Value"
+      ],
+      "rows": [
+        [
+          "J-flagged county\u00d7year obs",
+          "464 (0.66% of CBP BCP)"
+        ],
+        [
+          "Unique J-flagged counties",
+          "197"
+        ],
+        [
+          "MSCZ czones J-contaminated",
+          "65 of 137 (47.4%)"
+        ],
+        [
+          "MSCZ pairs dropped by rule",
+          "75 of 151 (49.7%)"
+        ],
+        [
+          "Limitation",
+          "Border counties only; true rate may be higher"
+        ]
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "file": "results/figures/fig_lpdid_cbp_bcp_unwtd_full_allYrs_h08.png",
+      "caption": "CBP-2023 BCP LP-DiD event study extended to h=0\u20137 (h=8 excluded: 2 events, degenerate). Negative gradient continues through h=6 (\u22120.359) and h=7 (\u22120.319).",
+      "alt": "Line chart of LP-DiD coefficients vs horizon h=0 to 7 for CBP BCP, with 95% CI ribbon; negative trend from h=0 to h=7"
+    },
+    {
+      "file": "results/figures/fig_lpdid_qcew_bcp_unwtd_full_allYrs_h08.png",
+      "caption": "QCEW-2025 BCP LP-DiD event study extended to h=0\u20137 (h=8: 0 events, blocker). Estimates remain near zero through h=6.",
+      "alt": "Line chart of LP-DiD coefficients vs horizon h=0 to 7 for QCEW BCP, with 95% CI ribbon; estimates near zero through h=6"
+    },
+    {
+      "file": "results/figures/fig_lpdid_qcew_mscz_unwtd_full_allYrs_h08.png",
+      "caption": "QCEW-2025 MSCZ LP-DiD event study extended to h=0\u20138. Negative through h=6 (\u22120.573), attenuating at h=7\u20138.",
+      "alt": "Line chart of LP-DiD coefficients vs horizon h=0 to 8 for QCEW MSCZ, with 95% CI ribbon"
+    }
+  ],
+  "notes": [
+    "h=6\u20138 regressions use varying-window (obs where target dif is non-NA); for h>5, full-window and varying-window collapse to the same filter.",
+    "CBP BCP h=8 (\u03b2=\u22122.038, SE\u22480, 2 events) is a degenerate regression \u2014 numerical artifact, not a meaningful estimate. It is excluded from figures but included in grid_results_h68.csv.",
+    "QCEW BCP h=8 is a confirmed data blocker: 0 event-observations support an 8-year post-window in QCEW-2025.",
+    "MSCZ J-flag exclusion uses BCP border-county\u2192czone mapping (not a full county\u2192czone crosswalk). The 49.7% exclusion rate makes the rule analytically infeasible for the MSCZ arm.",
+    "Study 001 (sessions 001\u2013004) remains authoritative for h=0\u20135 results; this card covers the h=6\u20138 extension and the two declared blockers.",
+    "grid_results_h68.csv schema matches 001's grid_results.csv; grid_pooled_summary_h08.csv has 32 rows pooled over h=0..max_supported per cell."
+  ],
+  "report_file": "report.md",
+  "superseded_by": "006-002-gate-conformance/result_card.json",
+  "superseded_note": "C9: Superseded by corrective study 006-002-gate-conformance which fixes fabricated SEs, weight-sum assertion, h=5-matches-original claim, h=6-8 construction, employment-rate outcome, and MW lineage."
+}

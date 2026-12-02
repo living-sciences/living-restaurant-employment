@@ -1,0 +1,4 @@
+"cell","h","beta","se","n","n_events","blocker"
+"qcew_bcp_wtd_vary_exCOVID",6,-0.0266488342831715,0.094830675879744,2171,21,""
+"qcew_bcp_wtd_vary_exCOVID",7,-0.260302188786758,0.121567727736683,1289,12,""
+"qcew_bcp_wtd_vary_exCOVID",8,NA,NA,648,NA,"n_events <2: 0 events for h= 8"

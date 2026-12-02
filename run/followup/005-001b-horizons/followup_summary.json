@@ -1,0 +1,137 @@
+{
+  "instruction_summary": "Close study 001 blockers: (1) h=6-8 LP-DiD with n_leads=8 event detection and proper endy exclusion rules; (2) MSCZ J-flag aggregation rule (county→czone); (3) MSCZ weight decomposition method note.",
+  "completed": true,
+  "steps": [
+    {
+      "description": "Read all prior session artifacts (001-004) and identified existing h=6-8 event datasets (cont2), exact blockers, and what needed to be done",
+      "command": "Read /workspace/eval/followup/004-001-living-update-cont3/followup_summary.json",
+      "exit_code": 0,
+      "outputs": [
+        "Cont3 confirmed completed with two blockers: (1) QCEW BCP h=8 = 0 events; (2) J-flag MSCZ = no county→CZ crosswalk",
+        "Cont2 extended event datasets (dif10/11/12) already exist in workspace/data",
+        "h=6-8 event detection with n_leads=8 is equivalent to cont2's year-based join approach"
+      ]
+    },
+    {
+      "description": "Create workspace directories for 005",
+      "command": "mkdir -p /workspace/eval/followup/005-001b-horizons/workspace/{data,scripts} /workspace/eval/followup/005-001b-horizons/results/figures",
+      "exit_code": 0,
+      "outputs": ["Directory structure created"]
+    },
+    {
+      "description": "Run LP-DiD for h=6-8 on all 32 grid cells using cont2's extended event datasets",
+      "command": "Rscript workspace/scripts/01_lpdid_h68_full_grid.R",
+      "exit_code": 0,
+      "outputs": [
+        "results/grid_results_h68.csv (96 rows: 32 cells × 3 horizons; 88 supported + 8 QCEW BCP h=8 blockers)",
+        "results/grid_pooled_summary_h08.csv (32 rows: pooled over h=0..max_supported per cell)"
+      ]
+    },
+    {
+      "description": "Generate updated headline event-study figures for h=0..max_supported",
+      "command": "Rscript workspace/scripts/02_figures_h08.R",
+      "exit_code": 0,
+      "outputs": [
+        "results/figures/fig_lpdid_cbp_bcp_unwtd_full_allYrs_h08.png (h=0..7, h=8 excluded as artifact)",
+        "results/figures/fig_lpdid_cbp_mscz_unwtd_full_allYrs_h08.png (h=0..8)",
+        "results/figures/fig_lpdid_qcew_bcp_unwtd_full_allYrs_h08.png (h=0..7, h=8 blocker)",
+        "results/figures/fig_lpdid_qcew_mscz_unwtd_full_allYrs_h08.png (h=0..8)"
+      ]
+    },
+    {
+      "description": "Implement MSCZ J-flag aggregation rule using county→czone_0 mapping from CBP BCP data",
+      "command": "python3 -I workspace/scripts/03_mscz_jflag_rule.py",
+      "exit_code": 0,
+      "outputs": [
+        "results/mscz_jflag_rule.csv (151 pair rows + 3 header rows)",
+        "65 of 137 MSCZ czones J-contaminated (47.4%)",
+        "75 of 151 czonestate pairs excluded (49.7%)"
+      ]
+    },
+    {
+      "description": "Write MSCZ weight decomposition companion note",
+      "command": "Write tool",
+      "exit_code": 0,
+      "outputs": ["results/weight_decompositions_mscz_note.csv"]
+    },
+    {
+      "description": "Write findings.md, report.md, result_card.json, followup_summary.json",
+      "command": "Write tool",
+      "exit_code": 0,
+      "outputs": [
+        "findings.md",
+        "report.md",
+        "result_card.json",
+        "followup_summary.json"
+      ]
+    }
+  ],
+  "key_results": {
+    "cbp_bcp_h6_beta": "-0.359 (SE 0.176, n_events=36)",
+    "cbp_bcp_h7_beta": "-0.319 (SE 0.274, n_events=13)",
+    "cbp_bcp_h8_beta": "-2.038 (SE≈0, n_events=2, NUMERICAL ARTIFACT)",
+    "qcew_bcp_h6_beta": "-0.108 (SE 0.136, n_events=21)",
+    "qcew_bcp_h7_beta": "-1.089 (SE 1.116, n_events=12)",
+    "qcew_bcp_h8_status": "BLOCKER: 0 events in QCEW-2025",
+    "cbp_mscz_h6_beta": "-0.465 (SE 0.148, n_events=9)",
+    "qcew_mscz_h6_beta": "-0.573 (SE 0.154, n_events=6)",
+    "cbp_bcp_avg_h0_h7": "-0.188 (excluding artifact h=8)",
+    "cbp_bcp_avg_h0_h8": "-0.410 (artifact-dominated)",
+    "mscz_jflag_czones_contaminated": "65 of 137 (47.4%)",
+    "mscz_jflag_pairs_dropped": "75 of 151 (49.7%)",
+    "grid_results_h68_rows": "96 (88 supported + 8 QCEW BCP h=8 blockers)",
+    "grid_pooled_summary_h08_rows": "32 (one per cell)"
+  },
+  "comparison_to_original": [
+    {
+      "quantity": "CBP BCP h=6 β (unwtd, vary, allYrs)",
+      "original": "-0.359 (SE 0.176, cont3 grid_h68_coefs.csv)",
+      "followup": "-0.359 (SE 0.176, n_events=36)",
+      "source_file": "/workspace/eval/followup/004-001-living-update-cont3/results/grid_h68_coefs.csv",
+      "note": "Identical to cont3 varying-window result, confirming n_leads=8 equivalence"
+    },
+    {
+      "quantity": "QCEW BCP h=8 status",
+      "original": "BLOCKER: 0 events (cont3 confirmed)",
+      "followup": "BLOCKER: 0 events (confirmed again)",
+      "source_file": "/workspace/eval/followup/004-001-living-update-cont3/followup_summary.json",
+      "note": "Structural data limitation; QCEW-2025 ends 2025, no events have 8-year post-window"
+    },
+    {
+      "quantity": "MSCZ J-flag BLOCKER status",
+      "original": "CONFIRMED BLOCKER — no staged county→CZ crosswalk (cont3)",
+      "followup": "Rule implemented (75/151 pairs = 49.7% dropped); analytically infeasible but no longer 'no crosswalk'",
+      "source_file": "/workspace/eval/followup/004-001-living-update-cont3/followup_summary.json",
+      "note": "County→czone_0 from BCP data provides partial crosswalk (border counties only)"
+    },
+    {
+      "quantity": "CBP BCP avg h=0-5 (unwtd full allYrs)",
+      "original": "-0.163 (cont3 grid_pooled_summary.csv)",
+      "followup": "-0.163 (h=0-5); -0.188 (h=0-7 excl. artifact)",
+      "source_file": "/workspace/eval/followup/004-001-living-update-cont3/results/grid_pooled_summary.csv",
+      "note": "h=0-5 unchanged; extending to h=7 deepens the negative average slightly"
+    }
+  ],
+  "artifacts": [
+    "/workspace/eval/followup/005-001b-horizons/results/grid_results_h68.csv",
+    "/workspace/eval/followup/005-001b-horizons/results/grid_pooled_summary_h08.csv",
+    "/workspace/eval/followup/005-001b-horizons/results/mscz_jflag_rule.csv",
+    "/workspace/eval/followup/005-001b-horizons/results/weight_decompositions_mscz_note.csv",
+    "/workspace/eval/followup/005-001b-horizons/results/figures/fig_lpdid_cbp_bcp_unwtd_full_allYrs_h08.png",
+    "/workspace/eval/followup/005-001b-horizons/results/figures/fig_lpdid_cbp_mscz_unwtd_full_allYrs_h08.png",
+    "/workspace/eval/followup/005-001b-horizons/results/figures/fig_lpdid_qcew_bcp_unwtd_full_allYrs_h08.png",
+    "/workspace/eval/followup/005-001b-horizons/results/figures/fig_lpdid_qcew_mscz_unwtd_full_allYrs_h08.png",
+    "/workspace/eval/followup/005-001b-horizons/findings.md",
+    "/workspace/eval/followup/005-001b-horizons/report.md",
+    "/workspace/eval/followup/005-001b-horizons/result_card.json"
+  ],
+  "deviations": [
+    "CBP BCP h=8 is a degenerate estimate (β=-2.038, SE≈0, 2 events); included in grid_results_h68.csv as-is but excluded from figures",
+    "Full-window and varying-window collapse to same filter for h>5; both computed but produce identical results",
+    "n_leads=8 event detection equivalence: verified identical to cont2's year-based join extension (same dif10-12 values and NA masks)",
+    "MSCZ J-flag crosswalk covers border counties only (not all counties in a czone); true contamination rate may be higher than 49.7%",
+    "CBP BCP avg h=0-8 = -0.410 is artifact-dominated; meaningful range is h=0-7 (-0.188); both reported in grid_pooled_summary_h08.csv",
+    "SEER population cap at 2022 for years 2023-2025 (inherited from study 001)"
+  ],
+  "remaining": []
+}

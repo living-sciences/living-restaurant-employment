@@ -1,0 +1,56 @@
+\begin{table}[htbp]\centering
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\caption{Event-study pooled estimates, qcew data: Without 2014 Michigan event}
+\begin{tabular*}{\hsize}{@{\hskip\tabcolsep\extracolsep\fill}l*{6}{c}}
+\toprule
+            &\multicolumn{2}{c}{1990-2019}              &\multicolumn{2}{c}{2000-2019}              &\multicolumn{2}{c}{1990-2019 (FP)}         \\\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+            &\multicolumn{1}{c}{(1)}         &\multicolumn{1}{c}{(2)}         &\multicolumn{1}{c}{(3)}         &\multicolumn{1}{c}{(4)}         &\multicolumn{1}{c}{(5)}         &\multicolumn{1}{c}{(6)}         \\
+\midrule \\ \multicolumn{5}{l}{\textbf{A. Unweighted}} \\ & & & \\
+Log wages   &       0.026\sym{***}&       0.025\sym{***}&       0.026\sym{***}&       0.029\sym{***}&       0.035\sym{***}&       0.040\sym{***}\\
+            &     (0.007)         &     (0.006)         &     (0.006)         &     (0.005)         &     (0.011)         &     (0.010)         \\
+ 
+ 
+ 
+Log employment rate&      -0.008         &      -0.012         &       0.007         &      -0.012         &      -0.009         &      -0.004         \\
+            &     (0.008)         &     (0.008)         &     (0.006)         &     (0.010)         &     (0.019)         &     (0.015)         \\
+ 
+ 
+ 
+MWE         &      -0.034         &      -0.051         &       0.029         &      -0.049         &      -0.030         &      -0.015         \\
+            &     (0.038)         &     (0.037)         &     (0.026)         &     (0.040)         &     (0.063)         &     (0.052)         \\
+ 
+ 
+ 
+OWE         &      -0.288         &      -0.475         &       0.265         &      -0.429         &      -0.267         &      -0.108         \\
+            &     (0.316)         &     (0.322)         &     (0.259)         &     (0.330)         &     (0.547)         &     (0.373)         \\
+ 
+\multicolumn{5}{l}{\textbf{B. Weighted by population}} \\ & & & \\
+ 
+Log wages   &       0.019\sym{*}  &       0.019\sym{*}  &       0.024\sym{**} &       0.026\sym{***}&       0.011         &       0.027\sym{*}  \\
+            &     (0.011)         &     (0.010)         &     (0.010)         &     (0.010)         &     (0.014)         &     (0.015)         \\
+ 
+ 
+ 
+Log employment rate&      -0.010\sym{*}  &      -0.001         &      -0.005         &       0.001         &      -0.029\sym{**} &      -0.007         \\
+            &     (0.006)         &     (0.005)         &     (0.006)         &     (0.006)         &     (0.010)         &     (0.006)         \\
+ 
+ 
+ 
+MWE         &      -0.040\sym{*}  &      -0.005         &      -0.017         &       0.002         &      -0.091\sym{**} &      -0.024         \\
+            &     (0.023)         &     (0.018)         &     (0.021)         &     (0.021)         &     (0.036)         &     (0.020)         \\
+ 
+ 
+ 
+OWE         &      -0.516\sym{*}  &      -0.065         &      -0.195         &       0.021         &      -2.694         &      -0.272         \\
+            &     (0.301)         &     (0.223)         &     (0.231)         &     (0.228)         &     (3.845)         &     (0.330)         \\
+\midrule
+Fixed effects&                     &                     &                     &                     &                     &                     \\
+MSCZ pair-year&           Y         &                     &           Y         &                     &           Y         &                     \\
+BC pair-year&                     &           Y         &                     &           Y         &                     &           Y         \\
+MSCZ sample &           Y         &                     &           Y         &                     &           Y         &                     \\
+BCP sample  &                     &           Y         &                     &           Y         &                     &           Y         \\
+Events evaluated&          33         &          41         &          25         &          31         &           8         &          13         \\
+Observations&         196         &         842         &         146         &         616         &          46         &         232         \\
+Total treated pairs&          98         &         421         &          73         &         308         &          23         &         116         \\
+Distinct treated pairs&          60         &         256         &          54         &         225         &          22         &         103         \\
+ \hline\hline \end{tabular*} \end{table} 

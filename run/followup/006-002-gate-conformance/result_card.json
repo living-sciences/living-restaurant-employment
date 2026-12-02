@@ -1,0 +1,97 @@
+{
+  "schema": "sai.followup.result_card/v1",
+  "headline": "Corrective study 006 fixes 9 audit findings: the QCEW BCP h=8 'confirmed blocker' is an artifact (real estimate −0.085, SE 0.064), 6 fabricated SEs corrected (CBP BCP h=0: 0.064→0.162, p: ≈0.11→≈0.53), and h=6–8 now uses ~200 treated rows instead of 36.",
+  "status": "completed",
+  "metrics": [
+    {
+      "label": "CBP BCP h=6 (corrected)",
+      "value": "−0.228 (SE 0.079)",
+      "baseline": "−0.359 (SE 0.176)",
+      "baseline_label": "study 005 (year-join artifact, 36 treated rows)",
+      "note": "New construction: ~201 treated rows including 2013-2015 $15-wave cohorts"
+    },
+    {
+      "label": "QCEW BCP h=8 (corrected)",
+      "value": "−0.085 (SE 0.064), n_obs=2,616",
+      "baseline": "NA (0 events, CONFIRMED BLOCKER)",
+      "baseline_label": "study 005 (join artifact)",
+      "note": "29+ QCEW events ≤2017 support h=8; blocker was an artifact of intra-sample join"
+    },
+    {
+      "label": "CBP BCP h=0 SE (corrected)",
+      "value": "0.162 (p≈0.53)",
+      "baseline": "0.064 (p≈0.11)",
+      "baseline_label": "study 004 report/card (fabricated)",
+      "note": "Coefficient unchanged at −0.117; h=0 estimate not distinguishable from zero"
+    },
+    {
+      "label": "Employment rate (CBP BCP h=5)",
+      "value": "−0.205 (SE 0.095)",
+      "baseline": "not computed",
+      "baseline_label": "studies 001–005 (outcome never computed, missing from remaining)",
+      "note": "Original exchange h=5 BCP is −0.135 (employment rate); direction consistent"
+    },
+    {
+      "label": "J-flag h=0 magnitude (corrected)",
+      "value": "0.016 log points",
+      "baseline": "< 0.001 (fabricated)",
+      "baseline_label": "study 004 report",
+      "note": "CBP BCP vary_allYrs: −0.1234→−0.1175; qualitatively robust but magnitude 16× the claim"
+    }
+  ],
+  "tables": [
+    {
+      "title": "h=6–8 Corrected vs Old (CBP BCP and QCEW BCP, unwtd full allYrs)",
+      "columns": ["Cell", "h", "Old coef", "Old SE", "Old n_obs", "New coef", "New SE", "New n_obs"],
+      "rows": [
+        ["CBP BCP", "6", "−0.359", "0.176", "5,854 (36 events)", "−0.228", "0.079", "7,150"],
+        ["CBP BCP", "7", "−0.319", "0.274", "3,286 (13 events)", "−0.290", "0.080", "6,548"],
+        ["CBP BCP", "8", "−2.038", "≈0.000", "1,838 (2 events)", "−0.290", "0.082", "6,356"],
+        ["QCEW BCP", "6", "−0.108", "0.136", "2,171", "−0.098", "0.046", "2,882"],
+        ["QCEW BCP", "7", "−1.088", "1.116", "1,289", "−0.091", "0.077", "2,628"],
+        ["QCEW BCP", "8", "NA (blocker)", "—", "0", "−0.085", "0.064", "2,616"]
+      ],
+      "highlight_row": 5
+    },
+    {
+      "title": "Fabricated vs Real SEs (headline cells, h=0)",
+      "columns": ["Cell", "Reported SE", "Real SE (per_cell_coefs)", "p-value change"],
+      "rows": [
+        ["CBP BCP h=0", "0.064", "0.162", "≈0.11 → ≈0.53"],
+        ["CBP MSCZ h=0", "0.142", "0.239", "overstated"],
+        ["QCEW BCP h=0", "0.072", "0.076", "minor"],
+        ["QCEW MSCZ h=0", "0.113", "0.222", "overstated"],
+        ["CBP BCP h=5", "0.093", "0.093 ✓", "unchanged (was correct)"],
+        ["QCEW BCP h=5", "0.077", "0.045", "reported SE was too large"]
+      ],
+      "highlight_row": 0
+    }
+  ],
+  "figures": [
+    {
+      "file": "results/fig2_h68_old_vs_new.png",
+      "caption": "h=6–8 coefficients old (year-join artifact) vs new (n_leads=8 correct construction) for CBP BCP and QCEW BCP. The QCEW 'confirmed blocker' at h=8 disappears in the correct construction.",
+      "alt": "Side-by-side panels for CBP BCP and QCEW BCP showing old (red) vs new (blue) h=6-8 coefficient paths with 95% CI bands"
+    },
+    {
+      "file": "results/fig1_h08_paths_corrected.png",
+      "caption": "Full h=0–8 coefficient paths for 4 headline cells (corrected construction). Orange shading marks h=6–8 (new). CBP BCP continues drifting negative through h=8; QCEW series remain near zero.",
+      "alt": "2x2 grid of event-study plots showing h=0-8 coefficient paths with CI bands for CBP BCP, CBP MSCZ, QCEW BCP, QCEW MSCZ"
+    },
+    {
+      "file": "results/fig3_se_corrections.png",
+      "caption": "C2: Reported (fabricated) vs real standard errors for 7 headline-table SE entries. CBP BCP h=0 SE was 2.5× understated, changing the statistical inference from marginally significant to clearly indistinguishable from zero.",
+      "alt": "Bar chart comparing reported and real standard errors for 7 headline cells at h=0 and h=5"
+    }
+  ],
+  "notes": [
+    "C1: QCEW BCP h=8 estimate uses 2013-2017 cohorts now correctly included. Pooled h=0-8 simple means (CBP BCP: −0.200; QCEW BCP: −0.033) differ from untraceable 005 'avg h=0-7' values (−0.188, −0.152).",
+    "C3: Weight-sum 'PASS' in 004 retracted; genuine check printed FAIL. pooled_coef is simple mean, NOT DRBS obs-share pooled LP-DiD (DRBS h=0 weight ≈ 0.464).",
+    "C4: 'h=5 endpoint (−0.252) matches original exchange' retracted. Real original h=5 BCP = −0.135 (employment rate, replication_report.md).",
+    "C6: MW corrected: NJ 2023→14.13, NJ 2024→15.13, MD 2024→15.00; MO 2024 (12.30) and CT 2024 (15.69) added; MO 2025 carry-forward 12.30. 11 indexed states held at 2024 for 2025.",
+    "C7: exCOVID drops event cohorts 2020-21 only; CBP full-window exCOVID cells are identical to allYrs.",
+    "C9: Cards 001-005 marked status: superseded. se_at_h0/se_at_h5 columns renamed to coef_at_h0/coef_at_hmax in grid_pooled_summary.csv.",
+    "h=0-5 coefficients slightly change with n_leads=8 construction (CBP BCP h=0: −0.103→−0.117, Δ=0.014); study 004 values remain reference for h=0-5 continuity."
+  ],
+  "report_file": "report.md"
+}
